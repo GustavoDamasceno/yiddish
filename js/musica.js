@@ -44,6 +44,17 @@ function buildSongVocabularyHTML(song, labels) {
   `;
 }
 
+function buildSongNoteHTML(song, labels) {
+  if (!song.note) return "";
+
+  return `
+    <section class="song-section">
+      <h2 class="song-section__title">${labels.noteTitle}</h2>
+      <p class="song-note">${formatMultilineText(song.note)}</p>
+    </section>
+  `;
+}
+
 function buildSongVideoHTML(song, labels) {
   const isFileProtocol = window.location.protocol === "file:";
 
@@ -116,6 +127,7 @@ function buildSongPageHTML(song, labels) {
     </section>
 
     ${buildSongVocabularyHTML(song, labels)}
+    ${buildSongNoteHTML(song, labels)}
   `;
 }
 

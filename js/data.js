@@ -57,6 +57,7 @@ const siteContent = {
     yiddishTitle: "Letra em Yiddish",
     portugueseTitle: "Em português",
     vocabTitle: "Palavras aprendidas",
+    noteTitle: "Observação",
     printedLabel: "Letra impressa",
     cursiveLabel: "Letra cursiva",
     vocabHeaders: {
@@ -1404,5 +1405,56 @@ Vamos saudar as crianças.`,
       { yiddish: "קינדער", translit: "kinder", meaning: "crianças" },
       { yiddish: "די", translit: "di", meaning: "as / os" },
     ],
+  },
+  {
+    id: "a-gut-yor",
+    title: "A gut yor",
+    subtitle: "Canção tradicional de Rosh Hashaná",
+    description: "Um desejo de bom ano: um presentezinho de Rosh Hashaná para pais, amigos e todos os judeus.",
+    youtubeId: "e5n2YUD8nmg",
+    image: "img/gutyor.png",
+    featured: true,
+    transliteration: `tatele, mamele,
+nat aykh a matone:
+a sheyn leshone-toyvele,
+a vuntsh tsu rosheshone.
+
+a gut yor vintshn mir,
+a gliklekh un tsufridn,
+far aykh un yedn gutn fraynd,
+un ale, ale yidn!`,
+    yiddish: `טאַטעלע, מאַמעלע,
+נאַט אײַך אַ מתּנה:
+אַ שײן לשנה־טובֿעלע,
+אַ װונטש צו ראש־השנה.
+
+אַ גוט יאָר װינטשן מיר,
+אַ גליקלעך און צופֿרידן,
+פֿאַר אײַך און יעדן גוטן פֿרײַנד,
+און אַלע, אַלע ייִדן!`,
+    portuguese: `Paizinho, mãezinha,
+aqui vai um presente para vocês:
+um lindo cartãozinho de Rosh Hashaná,
+um desejo para o Ano Novo.
+
+Desejamos um bom ano,
+feliz e contente,
+para vocês e cada bom amigo,
+e para todos, todos os judeus!`,
+    vocabulary: [
+      { yiddish: "טאַטעלע", translit: "tatele", meaning: "paizinho" },
+      { yiddish: "מאַמעלע", translit: "mamele", meaning: "mãezinha" },
+      { yiddish: "מתּנה", translit: "matone", meaning: "presente" },
+      { yiddish: "לשנה־טובֿעלע", translit: "leshone-toyvele", meaning: "cartãozinho de Ano Novo judaico" },
+      { yiddish: "װונטש", translit: "vuntsh", meaning: "desejo" },
+      { yiddish: "ראש־השנה", translit: "rosheshone", meaning: "Rosh Hashaná / Ano Novo judaico" },
+      { yiddish: "גוט יאָר", translit: "gut yor", meaning: "bom ano" },
+      { yiddish: "װינטשן", translit: "vintshn", meaning: "desejar" },
+      { yiddish: "גליקלעך", translit: "gliklekh", meaning: "feliz / afortunado" },
+      { yiddish: "צופֿרידן", translit: "tsufridn", meaning: "contente / satisfeito" },
+      { yiddish: "פֿרײַנד", translit: "fraynd", meaning: "amigo" },
+      { yiddish: "ייִדן", translit: "yidn", meaning: "judeus" },
+    ],
+    note: `leshone-toyve = desejo/saudação de “shaná tová”; o -ele é diminutivo. Em muitas versões infantis isso vira o cartãozinho de Rosh Hashaná. “Cartãozinho” não é a tradução literal, é uma escolha interpretativa para deixar o sentido mais claro em português.`,
   },
 ];
