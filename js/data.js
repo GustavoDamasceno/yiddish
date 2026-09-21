@@ -79,6 +79,12 @@ const siteContent = {
   beginners: {
     title: "Para iniciantes",
     subtitle: "Uma trilha gentil com o que uso para dar (e revisitar) os primeiros passos no idioma e na cultura Yiddish.",
+    gameModal: {
+      title: "Der Fremder",
+      text: "Antes de abrir: no celular, deite o aparelho (modo paisagem) para jogar melhor.",
+      openLabel: "Abrir o jogo",
+      cancelLabel: "Cancelar",
+    },
   },
 
   grammarPage: {
@@ -506,9 +512,12 @@ const learningPath = [
     href: "pages/transliteracao.html",
   },
   {
-    icon: "☀",
-    title: "Expressões do dia a dia",
-    description: "Frases úteis e modismos que aparecem em conversas e canções.",
+    icon: "🎮",
+    title: "Jogar",
+    description:
+      "Você é um fremder num shtetl: converse em Yiddish. Acerto baixa a desconfiança; erro a sobe.",
+    externalUrl: "https://der-fremder.vercel.app",
+    cta: "Jogar →",
   },
   {
     icon: "🎵",

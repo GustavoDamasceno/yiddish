@@ -70,6 +70,82 @@ function renderBrazil() {
   });
 }
 
+function isMobileViewport() {
+  return window.matchMedia("(max-width: 768px), (pointer: coarse)").matches;
+}
+
+function openExternalGame(url) {
+  window.open(url, "_blank", "noopener,noreferrer");
+}
+
+function closeGameTipModal() {
+  const modal = document.getElementById("game-tip-modal");
+  if (!modal) return;
+  modal.classList.remove("is-open");
+  modal.setAttribute("aria-hidden", "true");
+  delete modal.dataset.url;
+}
+
+function openGameTipModal(url) {
+  const modal = document.getElementById("game-tip-modal");
+  const labels = siteContent.beginners.gameModal;
+  if (!modal || !labels) {
+    openExternalGame(url);
+    return;
+  }
+
+  document.getElementById("game-tip-title").textContent = labels.title;
+  document.getElementById("game-tip-text").textContent = labels.text;
+  document.getElementById("game-tip-open").textContent = labels.openLabel;
+  document.getElementById("game-tip-cancel").textContent = labels.cancelLabel;
+  modal.dataset.url = url;
+  modal.classList.add("is-open");
+  modal.setAttribute("aria-hidden", "false");
+  document.getElementById("game-tip-open").focus();
+}
+
+function handleLearningStepOpen(step) {
+  if (step.externalUrl) {
+    if (isMobileViewport()) {
+      openGameTipModal(step.externalUrl);
+    } else {
+      openExternalGame(step.externalUrl);
+    }
+    return;
+  }
+
+  if (step.href) {
+    window.location.href = resolvePath(step.href);
+  }
+}
+
+function initGameTipModal() {
+  const modal = document.getElementById("game-tip-modal");
+  if (!modal) return;
+
+  const closeBtn = document.getElementById("game-tip-close");
+  const cancelBtn = document.getElementById("game-tip-cancel");
+  const openBtn = document.getElementById("game-tip-open");
+
+  const close = () => closeGameTipModal();
+
+  closeBtn.addEventListener("click", close);
+  cancelBtn.addEventListener("click", close);
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) close();
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+      close();
+    }
+  });
+  openBtn.addEventListener("click", () => {
+    const url = modal.dataset.url;
+    close();
+    if (url) openExternalGame(url);
+  });
+}
+
 function renderLearningPath() {
   const container = document.getElementById("learning-path");
   container.innerHTML = "";
@@ -78,20 +154,24 @@ function renderLearningPath() {
     const article = document.createElement("article");
     article.className = "learning-step";
 
-    if (step.href) {
+    const isClickable = Boolean(step.href || step.externalUrl);
+
+    if (isClickable) {
       article.classList.add("learning-step--link");
       article.setAttribute("role", "link");
       article.tabIndex = 0;
       article.addEventListener("click", () => {
-        window.location.href = resolvePath(step.href);
+        handleLearningStepOpen(step);
       });
       article.addEventListener("keydown", (event) => {
         if (event.key === "Enter" || event.key === " ") {
           event.preventDefault();
-          window.location.href = resolvePath(step.href);
+          handleLearningStepOpen(step);
         }
       });
     }
+
+    const ctaLabel = step.cta || "Abrir →";
 
     article.innerHTML = `
       <div class="learning-step__top">
@@ -100,7 +180,7 @@ function renderLearningPath() {
       </div>
       <h3 class="learning-step__title">${step.title}</h3>
       <p class="learning-step__desc">${step.description}</p>
-      ${step.href ? '<span class="learning-step__cta">Abrir →</span>' : ""}
+      ${isClickable ? `<span class="learning-step__cta">${ctaLabel}</span>` : ""}
     `;
     container.appendChild(article);
   });
@@ -113,6 +193,7 @@ function initHomePage() {
   renderFeaturedPoets();
   renderBrazil();
   renderLearningPath();
+  initGameTipModal();
 }
 
 document.addEventListener("DOMContentLoaded", initHomePage);
