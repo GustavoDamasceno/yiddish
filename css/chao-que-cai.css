@@ -1,0 +1,455 @@
+.fall-game-shell {
+  --game-ink: var(--color-text);
+  --game-muted: var(--color-text-muted);
+  --game-line: var(--color-border);
+  --game-accent: #3d6f9c;
+  --game-accent-soft: #e7f1fa;
+  --game-choice: #f4f7fb;
+}
+
+[data-theme="dark"] .fall-game-shell {
+  --game-accent: #8eb4d8;
+  --game-accent-soft: #243044;
+  --game-choice: #1c2433;
+}
+
+.fall-game-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.75rem;
+}
+
+.fall-fullscreen {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-card);
+  color: var(--color-text);
+  border-radius: 999px;
+  padding: 0.55rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fall-fullscreen:hover {
+  border-color: var(--color-accent-light);
+  color: var(--color-accent);
+}
+
+.game {
+  color: var(--game-ink);
+  font-family: var(--font-sans);
+}
+
+.game button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.panel {
+  width: min(760px, 100%);
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 22px;
+  box-shadow: 0 12px 32px var(--color-shadow);
+  padding: 1.3rem 1.25rem 1.1rem;
+}
+
+.head h1,
+.head h2,
+.result h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 4vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.head p,
+.lead {
+  margin: 0.35rem 0 0;
+  color: var(--game-muted);
+}
+
+.kicker,
+.picker-label {
+  margin: 0 0 0.35rem;
+  color: var(--color-accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+  font-weight: 600;
+}
+
+.picker-label {
+  margin-top: 1.15rem;
+}
+
+.characters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.7rem;
+}
+
+.character {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--game-line);
+  background: var(--game-choice);
+  color: var(--game-ink);
+  border-radius: 16px;
+  padding: 0.7rem 0.45rem 0.65rem;
+}
+
+.character.selected,
+.character:hover {
+  border-color: var(--game-accent);
+  background: var(--game-accent-soft);
+}
+
+.character-face,
+.fall-hero {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #d7e4f0;
+  border: 3px solid #fff;
+  box-shadow: 0 4px 12px rgba(26, 34, 52, 0.12);
+}
+
+.character-face img,
+.fall-hero img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.character-name {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.25;
+}
+
+.portrait-credit {
+  margin: 0.55rem 0 0;
+  color: var(--game-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.topics,
+.levels {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+}
+
+.topics {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.levels {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.topic,
+.level,
+.exit,
+.done {
+  border: 1px solid var(--game-line);
+  background: var(--game-choice);
+  color: var(--game-ink);
+  border-radius: 14px;
+  padding: 0.85rem 0.8rem;
+  text-align: left;
+}
+
+.level.selected,
+.topic.selected,
+.level:hover,
+.topic:hover,
+.done:hover,
+.exit:hover {
+  border-color: var(--game-accent);
+  background: var(--game-accent-soft);
+}
+
+.topic strong,
+.level strong {
+  display: block;
+  margin-bottom: 0.2rem;
+}
+
+.topic span,
+.level span {
+  color: var(--game-muted);
+  font-size: 0.88rem;
+}
+
+.done {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 600;
+}
+
+.done:hover {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: var(--color-on-accent);
+}
+
+.prompt {
+  text-align: center;
+  margin: 1rem 0 0.7rem;
+}
+
+.prompt .big {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 7vw, 3rem);
+  line-height: 1.1;
+}
+
+.prompt .sub {
+  color: var(--game-muted);
+  margin-top: 0.3rem;
+}
+
+.timer {
+  height: 8px;
+  margin-top: 0.7rem;
+  background: var(--color-bg-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.timer i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: #5b8fbf;
+}
+
+.timer i.urgent {
+  background: #e07a6a;
+}
+
+.stage {
+  position: relative;
+  height: 236px;
+  margin-top: 0.8rem;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.7), transparent 28%),
+    linear-gradient(#d7ecfb, #b9ddf4 58%, #9fd0ee);
+}
+
+.platforms {
+  position: absolute;
+  left: 0.7rem;
+  right: 0.7rem;
+  bottom: 1.05rem;
+  display: flex;
+  gap: 0.55rem;
+  align-items: stretch;
+}
+
+.tile {
+  flex: 1;
+  min-height: 64px;
+  border: 0;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #1a2234;
+  box-shadow: 0 8px 0 #c5d7e8, 0 10px 18px rgba(46, 74, 111, 0.08);
+  padding: 0.55rem 0.35rem 0.7rem;
+  text-align: center;
+}
+
+.tile .key {
+  display: block;
+  font-size: 0.72rem;
+  color: #6d7c90;
+}
+
+.tile .text {
+  display: block;
+  font-size: clamp(0.95rem, 2.6vw, 1.15rem);
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.tile.selected {
+  background: #fff6dc;
+  outline: 2px solid #e2b34d;
+  box-shadow: 0 8px 0 #e2c57a, 0 10px 18px rgba(46, 74, 111, 0.08);
+}
+
+.tile.correct {
+  background: #e5f6ea;
+  color: #1d5a32;
+  box-shadow: 0 8px 0 #9dceb0;
+}
+
+.tile.wrong {
+  background: #fdecea;
+  color: #8d342c;
+}
+
+.tile.falling {
+  animation: drop 0.7s ease-in forwards;
+}
+
+.fall-hero {
+  position: absolute;
+  bottom: 88px;
+  width: 52px;
+  height: 52px;
+  transform: translateX(-50%);
+  transition: left 0.16s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.fall-hero.safe {
+  animation: hop 0.45s ease;
+}
+
+.fall-hero.fall {
+  animation: hero-fall 0.75s ease-in forwards;
+}
+
+.feedback {
+  min-height: 1.4rem;
+  margin: 0.7rem 0 0;
+  text-align: center;
+  color: var(--game-muted);
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+
+.tip {
+  color: var(--game-muted);
+  font-size: 0.82rem;
+}
+
+.pad {
+  display: none;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.5rem;
+  margin-top: 0.7rem;
+}
+
+.pad button {
+  border: 1px solid var(--game-line);
+  background: var(--game-choice);
+  color: var(--game-ink);
+  border-radius: 12px;
+  padding: 0.7rem;
+  font-weight: 600;
+}
+
+.result .score {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: clamp(2.4rem, 8vw, 3.6rem);
+  margin: 1.2rem 0 0.3rem;
+}
+
+.result .detail {
+  text-align: center;
+  color: var(--game-muted);
+}
+
+.fall-game-shell:fullscreen,
+.fall-game-shell.is-expanded {
+  background: var(--color-bg);
+  padding: 1.25rem;
+  overflow: auto;
+}
+
+.fall-game-shell.is-expanded {
+  position: fixed;
+  inset: 0;
+  z-index: 240;
+}
+
+.fall-game-shell:fullscreen .game,
+.fall-game-shell.is-expanded .game {
+  min-height: calc(100% - 3rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fall-game-shell:fullscreen .panel,
+.fall-game-shell.is-expanded .panel {
+  width: min(920px, 100%);
+}
+
+.fall-game-shell:fullscreen .stage,
+.fall-game-shell.is-expanded .stage {
+  height: min(42vh, 340px);
+}
+
+@keyframes drop {
+  to {
+    transform: translateY(150px) rotate(10deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-fall {
+  to {
+    transform: translateX(-50%) translateY(170px) rotate(12deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hop {
+  50% {
+    transform: translateX(-50%) translateY(-10px);
+  }
+}
+
+@media (max-width: 640px) {
+  .characters,
+  .levels,
+  .topics {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .levels {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    height: 250px;
+  }
+
+  .tile {
+    min-height: 72px;
+  }
+
+  .pad {
+    display: grid;
+  }
+
+  .tip {
+    display: none;
+  }
+}

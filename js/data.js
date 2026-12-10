@@ -79,12 +79,13 @@ const siteContent = {
   beginners: {
     title: "Para iniciantes",
     subtitle: "Uma trilha gentil com o que uso para dar (e revisitar) os primeiros passos no idioma e na cultura Yiddish.",
-    gameModal: {
-      title: "Der Fremder",
-      text: "Antes de abrir: no celular, deite o aparelho (modo paisagem) para jogar melhor.",
-      openLabel: "Abrir o jogo",
-      cancelLabel: "Cancelar",
-    },
+  },
+
+  gamesPage: {
+    title: "Jogos",
+    subtitle: "Jogos para praticar Yiddish. Clique em um card para começar.",
+    backLabel: "← Voltar aos iniciantes",
+    playLabel: "Jogar →",
   },
 
   grammarPage: {
@@ -589,6 +590,27 @@ const brazilCards = [
   },
 ];
 
+// ---- Jogos ----
+// Adicione novos jogos aqui.
+const games = [
+  {
+    id: "der-fremder",
+    title: "Der Fremder",
+    description:
+      "Você é um fremder num shtetl: converse em Yiddish. Acerto baixa a desconfiança; erro a sobe.",
+    externalUrl: "https://der-fremder.vercel.app",
+    image: "img/der-fremder.png",
+  },
+  {
+    id: "chao-que-cai",
+    title: "Chão que Cai",
+    description:
+      "Fique no chão da resposta certa. Se errar, o chão cai. Prática offline de Yiddish.",
+    href: "chao-que-cai.html",
+    image: "img/chao-que-cai.svg",
+  },
+];
+
 const learningPath = [
   {
     icon: "אָ",
@@ -604,11 +626,9 @@ const learningPath = [
   },
   {
     icon: "🎮",
-    title: "Jogar",
-    description:
-      "Você é um fremder num shtetl: converse em Yiddish. Acerto baixa a desconfiança; erro a sobe.",
-    externalUrl: "https://der-fremder.vercel.app",
-    cta: "Jogar →",
+    title: "Jogos",
+    description: "Jogos para praticar Yiddish enquanto se aprende o idioma e o mundo do shtetl.",
+    href: "pages/jogos.html",
   },
   {
     icon: "🎵",
