@@ -184,6 +184,97 @@ const siteContent = {
     },
   },
 
+  numbersPage: {
+    title: "Números",
+    subtitle: "Cardinais, dezenas, ordinais e frases do dia a dia em Yiddish.",
+    backLabel: "← Voltar à gramática",
+    cardinalsTitle: "Cardinais de 0 a 20",
+    cardinalsNote:
+      "Para contar sozinho, use eyns. Antes de um substantivo, o um vira eyn: eyn bukh (um livro).",
+    tensTitle: "Dezenas, centenas e milhares",
+    tensNote:
+      "A partir de 21, o número menor vem primeiro, ligado por un: eyn un tsvantsik (21), tsvey un draysik (32).",
+    compoundsTitle: "Exemplos compostos",
+    ordinalsTitle: "Ordinais",
+    ordinalsNote:
+      "Os ordinais concordam como adjetivos. Na tabela aparece a forma masculina com -er; no feminino costuma ser -e (di ershte).",
+    phrasesTitle: "Frases de exemplo",
+    gematriaTitle: "Letras como números",
+    gematriaNote:
+      "Em calendário, datas e páginas, o Yiddish também usa as letras hebraicas como números. Quinze se escreve ט״ו (tet-vov), não י״ה; dezesseis se escreve ט״ז, não י״ו.",
+    tableHeaders: {
+      number: "Número",
+      yiddish: "Yiddish",
+      translit: "Transliteração",
+      meaning: "Português",
+    },
+    practiceBtn: "Treinar números",
+    quiz: {
+      title: "Treino de números",
+      closeLabel: "Fechar",
+      progressLabel: "Pergunta {current} de {total}",
+      checkLabel: "Verificar",
+      nextLabel: "Próxima",
+      resultLabel: "Ver resultado",
+      correctLabel: "Correto!",
+      wrongLabel: "Quase! A resposta certa é:",
+      finishTitle: "Treino concluído",
+      finishText: "Você acertou {score} de {total}.",
+      restartLabel: "Treinar de novo",
+      closeResultLabel: "Fechar",
+    },
+  },
+
+  negationPage: {
+    title: "Negação e perguntas",
+    subtitle: "Nisht, keyn, a ordem V2 e as perguntas, segundo a gramática normativa YIVO.",
+    backLabel: "← Voltar à gramática",
+    negationTitle: "Negação com nisht",
+    negationNote:
+      "Na ortografia YIVO a forma padrão é נישט (nisht). ניט (nit) aparece na fala e em alguns textos, mas as anotações daqui seguem nisht. O verbo conjugado fica na segunda posição. Nisht vem depois do verbo conjugado e, se houver infinitivo, particípio ou converbo, fica imediatamente antes dessa forma.",
+    nishtTitle: "Onde entra o nisht",
+    keynTitle: "O artigo negativo keyn",
+    keynNote:
+      "Sob negação, o substantivo indefinido troca אַ / אַן por קיין (keyn), no singular e no plural. Substantivos definidos mantêm o artigo definido: ikh hob nisht dos bukh. Também se usa keyn com plurais e com nomes de massa: nisht keyn bikher, nisht keyn vaser.",
+    doubleTitle: "Negação dupla",
+    doubleNote:
+      "O YIVO descreve a negação dupla como regra, não como erro: keyner … nisht, gornisht … nisht, keynmol … nisht. Em português soa como “ninguém não veio”; em Yiddish essa combinação é a forma correta.",
+    questionsTitle: "Perguntas de sim ou não",
+    questionsNote:
+      "A pergunta de sim ou não inverte a ordem: o verbo conjugado vem primeiro e o sujeito logo depois. A partícula צי (tsi) é opcional no começo. Também se pode manter a ordem declarativa e marcar a pergunta só pela entonação.",
+    whTitle: "Palavras interrogativas",
+    whNote:
+      "Nas perguntas diretas, a palavra interrogativa ocupa a primeira posição, o verbo conjugado a segunda e o sujeito a terceira: Vos tut er? Ver iz er? Vu voynstu? Nas perguntas indiretas, depois da palavra interrogativa volta a ordem sujeito + verbo: Ikh veys nisht, vu er voynt.",
+    phrasesTitle: "Frases de exemplo",
+    wordHeaders: {
+      yiddish: "Yiddish",
+      translit: "Transliteração",
+      meaning: "Português",
+      note: "Uso",
+    },
+    orderHeaders: {
+      pattern: "Padrão",
+      example: "Exemplo",
+      translit: "Transliteração",
+      meaning: "Português",
+    },
+    practiceBtn: "Treinar negação e perguntas",
+    quiz: {
+      title: "Treino de negação e perguntas",
+      closeLabel: "Fechar",
+      progressLabel: "Pergunta {current} de {total}",
+      checkLabel: "Verificar",
+      nextLabel: "Próxima",
+      resultLabel: "Ver resultado",
+      correctLabel: "Correto!",
+      wrongLabel: "Quase! A resposta certa é:",
+      finishTitle: "Treino concluído",
+      finishText: "Você acertou {score} de {total}.",
+      restartLabel: "Treinar de novo",
+      closeResultLabel: "Fechar",
+    },
+  },
+
   about: {
     title: "Sobre",
     subtitle: "O que é este espaço e para que ele existe.",
@@ -585,12 +676,14 @@ const grammarTopics = [
     icon: "נישט",
     title: "Negação e perguntas",
     description: "Nisht, keyn, vos, vu, ven e a ordem das palavras nas perguntas.",
+    href: "pages/negacao.html",
   },
   {
     id: "numeros",
     icon: "1",
     title: "Números",
     description: "Cardinais, ordinais e usos no dia a dia.",
+    href: "pages/numeros.html",
   },
 ];
 
@@ -1465,5 +1558,478 @@ e para todos, todos os judeus!`,
       { yiddish: "ייִדן", translit: "yidn", meaning: "judeus" },
     ],
     note: `leshone-toyve = desejo/saudação de “shaná tová”; o -ele é diminutivo. Em muitas versões infantis isso vira o cartãozinho de Rosh Hashaná. “Cartãozinho” não é a tradução literal, é uma escolha interpretativa para deixar o sentido mais claro em português.`,
+  },
+];
+
+// ---- Números ----
+const numbersCardinals = [
+  { number: "0", yiddish: "נול", translit: "nul", meaning: "zero" },
+  { number: "1", yiddish: "איינס", translit: "eyns", meaning: "um" },
+  { number: "2", yiddish: "צװײ", translit: "tsvey", meaning: "dois" },
+  { number: "3", yiddish: "דרײַ", translit: "dray", meaning: "três" },
+  { number: "4", yiddish: "פֿיר", translit: "fir", meaning: "quatro" },
+  { number: "5", yiddish: "פֿינף", translit: "finf", meaning: "cinco" },
+  { number: "6", yiddish: "זעקס", translit: "zeks", meaning: "seis" },
+  { number: "7", yiddish: "זיבן", translit: "zibn", meaning: "sete" },
+  { number: "8", yiddish: "אַכט", translit: "akht", meaning: "oito" },
+  { number: "9", yiddish: "נײַן", translit: "nayn", meaning: "nove" },
+  { number: "10", yiddish: "צען", translit: "tsen", meaning: "dez" },
+  { number: "11", yiddish: "עלף", translit: "elf", meaning: "onze" },
+  { number: "12", yiddish: "צװעלף", translit: "tsvelf", meaning: "doze" },
+  { number: "13", yiddish: "דרײַצן", translit: "draytsn", meaning: "treze" },
+  { number: "14", yiddish: "פֿערצן", translit: "fertsn", meaning: "quatorze" },
+  { number: "15", yiddish: "פֿופֿצן", translit: "fuftsn", meaning: "quinze" },
+  { number: "16", yiddish: "זעכצן", translit: "zekhtsn", meaning: "dezesseis" },
+  { number: "17", yiddish: "זיבעצן", translit: "zibetsn", meaning: "dezessete" },
+  { number: "18", yiddish: "אַכצן", translit: "akhtsn", meaning: "dezoito" },
+  { number: "19", yiddish: "נײַנצן", translit: "nayntsn", meaning: "dezenove" },
+  { number: "20", yiddish: "צװאַנציק", translit: "tsvantsik", meaning: "vinte" },
+];
+
+const numbersTens = [
+  { number: "30", yiddish: "דרײַסיק", translit: "draysik", meaning: "trinta" },
+  { number: "40", yiddish: "פֿערציק", translit: "fertsik", meaning: "quarenta" },
+  { number: "50", yiddish: "פֿופֿציק", translit: "fuftsik", meaning: "cinquenta" },
+  { number: "60", yiddish: "זעכציק", translit: "zekhtsik", meaning: "sessenta" },
+  { number: "70", yiddish: "זיבעציק", translit: "zibetsik", meaning: "setenta" },
+  { number: "80", yiddish: "אַכציק", translit: "akhtsik", meaning: "oitenta" },
+  { number: "90", yiddish: "נײַנציק", translit: "nayntsik", meaning: "noventa" },
+  { number: "100", yiddish: "הונדערט", translit: "hundert", meaning: "cem" },
+  { number: "200", yiddish: "צװײ הונדערט", translit: "tsvey hundert", meaning: "duzentos" },
+  { number: "1000", yiddish: "טױזנט", translit: "toyznt", meaning: "mil" },
+];
+
+const numbersCompounds = [
+  { number: "21", yiddish: "איין און צװאַנציק", translit: "eyn un tsvantsik", meaning: "vinte e um" },
+  { number: "22", yiddish: "צװײ און צװאַנציק", translit: "tsvey un tsvantsik", meaning: "vinte e dois" },
+  { number: "32", yiddish: "צװײ און דרײַסיק", translit: "tsvey un draysik", meaning: "trinta e dois" },
+  { number: "45", yiddish: "פֿינף און פֿערציק", translit: "finf un fertsik", meaning: "quarenta e cinco" },
+  { number: "101", yiddish: "הונדערט און איינס", translit: "hundert un eyns", meaning: "cento e um" },
+  { number: "2026", yiddish: "צװײ טױזנט זעקס און צװאַנציק", translit: "tsvey toyznt zeks un tsvantsik", meaning: "dois mil e vinte e seis" },
+];
+
+const numbersOrdinals = [
+  { number: "1º", yiddish: "ערשטער", translit: "ershter", meaning: "primeiro" },
+  { number: "2º", yiddish: "צװײטער", translit: "tsveyter", meaning: "segundo" },
+  { number: "3º", yiddish: "דריטער", translit: "driter", meaning: "terceiro" },
+  { number: "4º", yiddish: "פֿערטער", translit: "ferter", meaning: "quarto" },
+  { number: "5º", yiddish: "פֿינפֿטער", translit: "finfter", meaning: "quinto" },
+  { number: "6º", yiddish: "זעקסטער", translit: "zekster", meaning: "sexto" },
+  { number: "7º", yiddish: "זיבעטער", translit: "zibeter", meaning: "sétimo" },
+  { number: "8º", yiddish: "אַכטער", translit: "akhter", meaning: "oitavo" },
+  { number: "9º", yiddish: "נײַנטער", translit: "naynter", meaning: "nono" },
+  { number: "10º", yiddish: "צענטער", translit: "tsenter", meaning: "décimo" },
+  { number: "20º", yiddish: "צװאַנציקסטער", translit: "tsvantsikster", meaning: "vigésimo" },
+];
+
+const numbersGematria = [
+  { number: "1", yiddish: "א", translit: "alef", meaning: "1" },
+  { number: "2", yiddish: "ב", translit: "beys", meaning: "2" },
+  { number: "3", yiddish: "ג", translit: "giml", meaning: "3" },
+  { number: "4", yiddish: "ד", translit: "daled", meaning: "4" },
+  { number: "5", yiddish: "ה", translit: "hey", meaning: "5" },
+  { number: "6", yiddish: "ו", translit: "vov", meaning: "6" },
+  { number: "7", yiddish: "ז", translit: "zayen", meaning: "7" },
+  { number: "8", yiddish: "ח", translit: "khes", meaning: "8" },
+  { number: "9", yiddish: "ט", translit: "tes", meaning: "9" },
+  { number: "10", yiddish: "י", translit: "yud", meaning: "10" },
+  { number: "15", yiddish: "ט״ו", translit: "tet-vov", meaning: "15" },
+  { number: "16", yiddish: "ט״ז", translit: "tet-zayen", meaning: "16" },
+  { number: "18", yiddish: "ח״י", translit: "khes-yud", meaning: "18 (khay / vida)" },
+  { number: "20", yiddish: "כ", translit: "kof", meaning: "20" },
+];
+
+const numbersPhrases = [
+  {
+    yiddish: "איך האָב צװײ ביכער.",
+    translit: "Ikh hob tsvey bikher.",
+    portuguese: "Eu tenho dois livros.",
+  },
+  {
+    yiddish: "דאָס איז איין בוך.",
+    translit: "Dos iz eyn bukh.",
+    portuguese: "Isto é um livro.",
+  },
+  {
+    yiddish: "זי איז דרײַסיק יאָר אַלט.",
+    translit: "Zi iz draysik yor alt.",
+    portuguese: "Ela tem trinta anos.",
+  },
+  {
+    yiddish: "װיפֿל קינדער האָסטו?",
+    translit: "Vifl kinder hostu?",
+    portuguese: "Quantas crianças você tem?",
+  },
+  {
+    yiddish: "מיר זײַנען פֿינף.",
+    translit: "Mir zaynen finf.",
+    portuguese: "Nós somos cinco.",
+  },
+  {
+    yiddish: "דאָס איז דער ערשטער טאָג.",
+    translit: "Dos iz der ershter tog.",
+    portuguese: "Este é o primeiro dia.",
+  },
+  {
+    yiddish: "דער צװײטער בריװ איז דאָ.",
+    translit: "Der tsveyter briv iz do.",
+    portuguese: "A segunda carta está aqui.",
+  },
+  {
+    yiddish: "עס קאָסט צען דאָלאַר.",
+    translit: "Es kost tsen dolar.",
+    portuguese: "Custa dez dólares.",
+  },
+];
+
+const numbersQuiz = [
+  {
+    prompt: "Como se diz 3 em Yiddish (transliteração)?",
+    options: ["dray", "tsvey", "fir", "finf"],
+    answer: "dray",
+  },
+  {
+    prompt: "O que significa zibn?",
+    yiddish: "זיבן",
+    options: ["seis", "sete", "oito", "cinco"],
+    answer: "sete",
+  },
+  {
+    prompt: "Qual é a forma de “um” para contar sozinho?",
+    options: ["eyns", "eyn", "ershter", "nul"],
+    answer: "eyns",
+  },
+  {
+    prompt: "Complete: Dos iz ___ bukh. (Isto é um livro.)",
+    options: ["eyn", "eyns", "tsvey", "ershter"],
+    answer: "eyn",
+  },
+  {
+    prompt: "Como se diz 12 em Yiddish?",
+    options: ["tsvelf", "tsvey", "tsvantsik", "draytsn"],
+    answer: "tsvelf",
+  },
+  {
+    prompt: "O que significa tsvantsik?",
+    yiddish: "צװאַנציק",
+    options: ["doze", "vinte", "trinta", "dez"],
+    answer: "vinte",
+  },
+  {
+    prompt: "Como se forma 21 em Yiddish?",
+    options: ["eyn un tsvantsik", "tsvantsik un eyn", "eyns tsvantsik", "tsvey un tsvantsik"],
+    answer: "eyn un tsvantsik",
+  },
+  {
+    prompt: "O que significa draysik?",
+    options: ["treze", "trinta", "três", "quarenta"],
+    answer: "trinta",
+  },
+  {
+    prompt: "Qual é o ordinal de “primeiro” (masculino)?",
+    options: ["ershter", "eyns", "tsveyter", "driter"],
+    answer: "ershter",
+  },
+  {
+    prompt: "O que significa tsveyter?",
+    yiddish: "צװײטער",
+    options: ["dois", "segundo", "doze", "vinte"],
+    answer: "segundo",
+  },
+  {
+    prompt: "Como se pergunta “quantos / quantas”?",
+    options: ["vifl", "vos", "vu", "ven"],
+    answer: "vifl",
+  },
+  {
+    prompt: "O que significa hundert?",
+    options: ["mil", "cem", "dez", "zero"],
+    answer: "cem",
+  },
+];
+
+// ---- Negação e perguntas ----
+const negationNishtRows = [
+  {
+    pattern: "Verbo simples",
+    example: "איך רעד נישט.",
+    translit: "Ikh red nisht.",
+    meaning: "Eu não falo.",
+  },
+  {
+    pattern: "Com infinitivo",
+    example: "איך קען נישט שװימען.",
+    translit: "Ikh ken nisht shvimen.",
+    meaning: "Eu não sei / não posso nadar.",
+  },
+  {
+    pattern: "No passado",
+    example: "איך האָב נישט געלייענט.",
+    translit: "Ikh hob nisht geleyent.",
+    meaning: "Eu não li.",
+  },
+  {
+    pattern: "Com pronome objeto",
+    example: "איך זע אים נישט.",
+    translit: "Ikh ze im nisht.",
+    meaning: "Eu não o vejo.",
+  },
+  {
+    pattern: "Nisht + advérbio",
+    example: "איך שװים נישט גוט.",
+    translit: "Ikh shvim nisht gut.",
+    meaning: "Eu não nado bem.",
+  },
+];
+
+const negationKeynRows = [
+  {
+    pattern: "Afirmativa",
+    example: "איך האָב אַ בוך.",
+    translit: "Ikh hob a bukh.",
+    meaning: "Eu tenho um livro.",
+  },
+  {
+    pattern: "Negativa com keyn",
+    example: "איך האָב נישט קיין בוך.",
+    translit: "Ikh hob nisht keyn bukh.",
+    meaning: "Eu não tenho livro.",
+  },
+  {
+    pattern: "Plural indefinido",
+    example: "איך האָב נישט קיין ביכער.",
+    translit: "Ikh hob nisht keyn bikher.",
+    meaning: "Eu não tenho livros.",
+  },
+  {
+    pattern: "Nome de massa",
+    example: "זי טרינקט נישט קיין װאַסער.",
+    translit: "Zi trinkt nisht keyn vaser.",
+    meaning: "Ela não bebe água.",
+  },
+  {
+    pattern: "Artigo definido",
+    example: "איך האָב נישט דאָס בוך.",
+    translit: "Ikh hob nisht dos bukh.",
+    meaning: "Eu não tenho o livro.",
+  },
+];
+
+const negationDoubleRows = [
+  {
+    pattern: "Ninguém",
+    example: "קיינער איז דאָרטן נישט געװען.",
+    translit: "Keyner iz dortn nisht geven.",
+    meaning: "Ninguém esteve lá.",
+  },
+  {
+    pattern: "Nada",
+    example: "איך האָב גאָרנישט נישט געזען.",
+    translit: "Ikh hob gornisht nisht gezen.",
+    meaning: "Eu não vi nada.",
+  },
+  {
+    pattern: "Nunca",
+    example: "ער קומט קיינמאָל נישט.",
+    translit: "Er kumt keynmol nisht.",
+    meaning: "Ele nunca vem.",
+  },
+  {
+    pattern: "Ninguém (objeto)",
+    example: "איך האָב קיינעם נישט געזען.",
+    translit: "Ikh hob keynem nisht gezen.",
+    meaning: "Eu não vi ninguém.",
+  },
+];
+
+const negationYesNoRows = [
+  {
+    pattern: "Afirmativa",
+    example: "דו רעדסט ייִדיש.",
+    translit: "Du redst yidish.",
+    meaning: "Você fala Yiddish.",
+  },
+  {
+    pattern: "Pergunta com inversão",
+    example: "רעדסטו ייִדיש?",
+    translit: "Redstu yidish?",
+    meaning: "Você fala Yiddish?",
+  },
+  {
+    pattern: "Com a partícula tsi",
+    example: "צי רעדסטו ייִדיש?",
+    translit: "Tsi redstu yidish?",
+    meaning: "Você fala Yiddish?",
+  },
+  {
+    pattern: "Com hobn",
+    example: "האָסטו אַ בוך?",
+    translit: "Hostu a bukh?",
+    meaning: "Você tem um livro?",
+  },
+  {
+    pattern: "Com zayn",
+    example: "ביסטו אַ סטודענט?",
+    translit: "Bistu a student?",
+    meaning: "Você é estudante?",
+  },
+];
+
+const questionWords = [
+  { yiddish: "װאָס", translit: "vos", meaning: "o que / o quê", note: "Coisa ou ação" },
+  { yiddish: "װער", translit: "ver", meaning: "quem", note: "Sujeito" },
+  { yiddish: "װעמען", translit: "vemen", meaning: "quem", note: "Objeto (acusativo / dativo)" },
+  { yiddish: "װעמענס", translit: "vemens", meaning: "de quem", note: "Posse" },
+  { yiddish: "װוּ", translit: "vu", meaning: "onde", note: "Lugar" },
+  { yiddish: "װוּהין", translit: "vuhin", meaning: "para onde", note: "Direção" },
+  { yiddish: "פֿון װאַנען", translit: "fun vanen", meaning: "de onde", note: "Origem" },
+  { yiddish: "װען", translit: "ven", meaning: "quando", note: "Tempo" },
+  { yiddish: "װי", translit: "vi", meaning: "como", note: "Modo" },
+  { yiddish: "װי אַזױ", translit: "vi azoy", meaning: "como", note: "Modo, forma mais explícita" },
+  { yiddish: "פֿאַר װאָס", translit: "far vos", meaning: "por que", note: "Causa" },
+  { yiddish: "װיפֿל", translit: "vifl", meaning: "quanto / quantos", note: "Quantidade" },
+  { yiddish: "װעלכער", translit: "velkher", meaning: "qual", note: "Masculino; װעלכע velkhe no feminino" },
+  { yiddish: "צי", translit: "tsi", meaning: "partícula de pergunta", note: "Sim ou não; opcional" },
+];
+
+const negationPhrases = [
+  {
+    yiddish: "איך פֿאַרשטײ נישט.",
+    translit: "Ikh farshtey nisht.",
+    portuguese: "Eu não entendo.",
+  },
+  {
+    yiddish: "זי װיל נישט גײן.",
+    translit: "Zi vil nisht geyn.",
+    portuguese: "Ela não quer ir.",
+  },
+  {
+    yiddish: "מיר האָבן נישט קיין צײַט.",
+    translit: "Mir hobn nisht keyn tsayt.",
+    portuguese: "Nós não temos tempo.",
+  },
+  {
+    yiddish: "װאָס מאַכסטו?",
+    translit: "Vos makhstu?",
+    portuguese: "Como vai? (literalmente: o que você faz?)",
+  },
+  {
+    yiddish: "װוּ װױנסטו?",
+    translit: "Vu voynstu?",
+    portuguese: "Onde você mora?",
+  },
+  {
+    yiddish: "װען קומסטו?",
+    translit: "Ven kumstu?",
+    portuguese: "Quando você vem?",
+  },
+  {
+    yiddish: "פֿאַר װאָס לערנסטו ייִדיש?",
+    translit: "Far vos lernstu yidish?",
+    portuguese: "Por que você estuda Yiddish?",
+  },
+  {
+    yiddish: "װער איז דאָס?",
+    translit: "Ver iz dos?",
+    portuguese: "Quem é este / esta?",
+  },
+  {
+    yiddish: "װעמען זוכסטו?",
+    translit: "Vemen zukhstu?",
+    portuguese: "Quem você procura?",
+  },
+  {
+    yiddish: "איך װײס נישט, װוּ ער װױנט.",
+    translit: "Ikh veys nisht, vu er voynt.",
+    portuguese: "Eu não sei onde ele mora.",
+  },
+];
+
+const negationQuiz = [
+  {
+    prompt: "Qual é a forma padrão de “não” na ortografia YIVO?",
+    options: ["nisht", "nit", "keyn", "neyn"],
+    answer: "nisht",
+  },
+  {
+    prompt: "Onde fica o verbo conjugado numa oração declarativa em Yiddish?",
+    options: ["Na segunda posição", "Sempre no fim", "Sempre no início", "Depois do nisht"],
+    answer: "Na segunda posição",
+  },
+  {
+    prompt: "Complete: Ikh ken ___ shvimen. (Eu não sei nadar.)",
+    options: ["nisht", "keyn", "tsi", "vos"],
+    answer: "nisht",
+  },
+  {
+    prompt: "Na negativa, o artigo indefinido אַ / אַן é substituído por:",
+    options: ["keyn", "der", "nisht", "a"],
+    answer: "keyn",
+  },
+  {
+    prompt: "Qual frase está correta?",
+    options: [
+      "Ikh hob nisht keyn bukh.",
+      "Ikh hob nisht a bukh.",
+      "Ikh hob keyn nisht bukh.",
+      "Ikh nisht hob a bukh.",
+    ],
+    answer: "Ikh hob nisht keyn bukh.",
+  },
+  {
+    prompt: "Com artigo definido, a negativa de “eu tenho o livro” é:",
+    options: [
+      "Ikh hob nisht dos bukh.",
+      "Ikh hob nisht keyn dos bukh.",
+      "Ikh hob keyn dos bukh nisht a.",
+      "Ikh nisht hob dos bukh.",
+    ],
+    answer: "Ikh hob nisht dos bukh.",
+  },
+  {
+    prompt: "A negação dupla em Yiddish é:",
+    options: [
+      "A forma gramatical correta",
+      "Um erro a evitar",
+      "Usada só no plural",
+      "Usada só nas perguntas",
+    ],
+    answer: "A forma gramatical correta",
+  },
+  {
+    prompt: "Como se forma a pergunta de sim ou não?",
+    options: [
+      "Verbo conjugado + sujeito",
+      "Sujeito + verbo, sem mudança",
+      "Nisht no início",
+      "Keyn no início",
+    ],
+    answer: "Verbo conjugado + sujeito",
+  },
+  {
+    prompt: "O que significa vu?",
+    yiddish: "װוּ",
+    options: ["onde", "quando", "quem", "o que"],
+    answer: "onde",
+  },
+  {
+    prompt: "O que significa far vos?",
+    options: ["por que", "para onde", "de quem", "quanto"],
+    answer: "por que",
+  },
+  {
+    prompt: "Qual é a ordem da pergunta direta Vos tut er?",
+    options: [
+      "Palavra interrogativa + verbo + sujeito",
+      "Sujeito + verbo + palavra interrogativa",
+      "Verbo + palavra interrogativa + sujeito",
+      "Sujeito + palavra interrogativa + verbo",
+    ],
+    answer: "Palavra interrogativa + verbo + sujeito",
+  },
+  {
+    prompt: "Na pergunta indireta “eu não sei onde ele mora”, a ordem depois de vu é:",
+    options: ["er voynt", "voynt er", "nisht er", "tsi voynt"],
+    answer: "er voynt",
   },
 ];
