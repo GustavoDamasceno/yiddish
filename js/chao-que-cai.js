@@ -3,11 +3,9 @@
    Fique no chão certo. Se errar, o chão cai.
    ============================================================ */
 
-const LEVELS = {
-  easy: { name: "Fácil", tip: "Mais tempo · 2 opções", rounds: 5, choices: 2, timeMs: 12000 },
-  medium: { name: "Médio", tip: "Tempo normal · 3 opções", rounds: 6, choices: 3, timeMs: 9000 },
-  hard: { name: "Difícil", tip: "Rápido · 4 opções", rounds: 8, choices: 4, timeMs: 6500 },
-};
+const START_TIME_MS = 12000;
+const MIN_TIME_MS = 3500;
+const TIME_STEP_MS = 1500;
 
 const TOPICS = {
   pronouns: {
@@ -89,10 +87,9 @@ const state = {
   phase: "menu",
   step: "character",
   topic: "pronouns",
-  level: "medium",
   character: "kadia",
-  menuIndex: 1,
-  rounds: [],
+  round: null,
+  lastYi: "",
   index: 0,
   score: 0,
   lives: 1,
@@ -129,28 +126,39 @@ function topicItems(topicId) {
   );
 }
 
-function buildRounds(topicId, levelId) {
-  const level = LEVELS[levelId];
+function currentPace() {
+  const level = Math.floor(state.index / 5) + 1;
+  const choices = Math.min(4, level + 1);
+  const timeMs = Math.max(MIN_TIME_MS, START_TIME_MS - (level - 1) * TIME_STEP_MS);
+  return { level, choices, timeMs };
+}
+
+function buildRound(topicId) {
+  const pace = currentPace();
   const pool = topicItems(topicId);
-  const picked = shuffle(pool).slice(0, Math.min(level.rounds, pool.length));
+  const fresh = state.lastYi ? pool.filter((item) => item.yi !== state.lastYi) : pool;
+  const candidates = fresh.length ? fresh : pool;
+  const item = candidates[Math.floor(Math.random() * candidates.length)];
+  state.lastYi = item.yi;
 
-  return picked.map((item, index) => {
-    const sameTopic = pool.filter((other) => other.topic === item.topic && other.yi !== item.yi);
-    const askPortuguese = index % 2 === 1;
-    const answer = askPortuguese ? item.yi : item.pt;
-    const distractors = shuffle(sameTopic)
-      .slice(0, level.choices - 1)
-      .map((other) => (askPortuguese ? other.yi : other.pt));
-    const topic = TOPICS[item.topic];
+  const sameTopic = pool.filter((other) => other.topic === item.topic && other.yi !== item.yi);
+  const askPortuguese = state.index % 2 === 1;
+  const answer = askPortuguese ? item.yi : item.pt;
+  const choiceCount = Math.min(pace.choices, sameTopic.length + 1);
+  const distractors = shuffle(sameTopic)
+    .slice(0, choiceCount - 1)
+    .map((other) => (askPortuguese ? other.yi : other.pt));
+  const topic = TOPICS[item.topic];
 
-    return {
-      prompt: askPortuguese ? item.pt : item.yi,
-      sub: askPortuguese ? "Como se diz em iídiche?" : topic.askYi,
-      answer,
-      choices: shuffle([answer, ...distractors]),
-      learn: `${item.yi} = ${item.pt}`,
-    };
-  });
+  return {
+    prompt: askPortuguese ? item.pt : item.yi,
+    sub: askPortuguese ? "Como se diz em iídiche?" : topic.askYi,
+    answer,
+    choices: shuffle([answer, ...distractors]),
+    learn: `${item.yi} = ${item.pt}`,
+    level: pace.level,
+    timeMs: pace.timeMs,
+  };
 }
 
 function currentCharacter() {
@@ -165,7 +173,6 @@ function stepHeader(label) {
   const steps = [
     ["character", "Personagem"],
     ["topic", "Tema"],
-    ["level", "Dificuldade"],
   ];
   return `
     <p class="kicker">Prática de Yiddish</p>
@@ -258,9 +265,10 @@ function renderTopicStep() {
           <span>Pronomes, verbos, números e palavras</span>
         </button>
       </div>
+      <p class="lead">A partida segue até um erro. A cada 5 perguntas o nível sobe e o tempo fica mais rápido.</p>
       <div class="foot">
         <button type="button" class="exit" id="back-step">Voltar</button>
-        <button type="button" class="done" id="next-step">Continuar [ Enter ]</button>
+        <button type="button" class="done" id="start">Começar [ Enter ]</button>
       </div>
     </section>
   `;
@@ -273,59 +281,15 @@ function renderTopicStep() {
   });
 
   root.querySelector("#back-step").addEventListener("click", renderCharacterStep);
-  root.querySelector("#next-step").addEventListener("click", renderLevelStep);
-}
-
-function renderLevelStep() {
-  state.phase = "menu";
-  state.step = "level";
-  cancelAnimationFrame(state.timerRaf);
-  clearTimeout(state.nextTimer);
-
-  const topicName = state.topic === "mix" ? "Misturado" : TOPICS[state.topic].name;
-
-  root.innerHTML = `
-    <section class="panel">
-      ${stepHeader("Escolha a dificuldade.")}
-      <p class="chosen-character">
-        <span class="character-face">${characterFace(currentCharacter())}</span>
-        <span>${escapeHtml(currentCharacter().name)} · ${escapeHtml(topicName)}</span>
-      </p>
-      <div class="levels" id="levels">
-        ${Object.entries(LEVELS)
-          .map(
-            ([id, level], index) => `
-              <button type="button" class="level${state.level === id ? " selected" : ""}" data-level="${id}" data-index="${index}">
-                <strong>${level.name}</strong>
-                <span>${level.tip}</span>
-              </button>`
-          )
-          .join("")}
-      </div>
-      <div class="foot">
-        <button type="button" class="exit" id="back-step">Voltar</button>
-        <button type="button" class="done" id="start">Começar [ Enter ]</button>
-      </div>
-    </section>
-  `;
-
-  root.querySelectorAll("[data-level]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.level = button.dataset.level;
-      state.menuIndex = Number(button.dataset.index);
-      renderLevelStep();
-    });
-  });
-
-  root.querySelector("#back-step").addEventListener("click", renderTopicStep);
   root.querySelector("#start").addEventListener("click", startGame);
 }
 
 function startGame() {
-  state.rounds = buildRounds(state.topic, state.level);
   state.index = 0;
   state.score = 0;
   state.lives = 1;
+  state.lastYi = "";
+  state.round = null;
   renderRound();
 }
 
@@ -333,11 +297,13 @@ function renderRound() {
   cancelAnimationFrame(state.timerRaf);
   clearTimeout(state.nextTimer);
 
-  const round = state.rounds[state.index];
-  if (!round || state.lives <= 0) {
+  if (state.lives <= 0) {
     renderResult();
     return;
   }
+
+  state.round = buildRound(state.topic);
+  const round = state.round;
 
   state.phase = "play";
   state.locked = false;
@@ -349,7 +315,7 @@ function renderRound() {
       <div class="head">
         <div>
           <h2>Chão que Cai</h2>
-          <p>${escapeHtml(currentCharacter().name)} · Rodada ${state.index + 1}/${state.rounds.length} · Acertos ${state.score} · 1 vida</p>
+          <p>${escapeHtml(currentCharacter().name)} · Pergunta ${state.index + 1} · Nível ${round.level} · Acertos ${state.score} · 1 vida</p>
         </div>
       </div>
       <div class="prompt">
@@ -417,22 +383,22 @@ function refreshHighlight() {
 
 function moveChoice(step) {
   if (state.phase !== "play" || state.locked) return;
-  const count = state.rounds[state.index].choices.length;
+  const count = state.round.choices.length;
   state.selected = (state.selected + step + count) % count;
   refreshHighlight();
 }
 
 function tickTimer() {
   if (state.phase !== "play" || state.locked) return;
-  const level = LEVELS[state.level];
+  const timeMs = state.round.timeMs;
   const elapsed = performance.now() - state.timerStart;
-  const left = Math.max(0, 1 - elapsed / level.timeMs);
+  const left = Math.max(0, 1 - elapsed / timeMs);
   const bar = root.querySelector("#timer");
   if (bar) {
     bar.style.width = `${left * 100}%`;
     bar.classList.toggle("urgent", left < 0.28);
   }
-  if (elapsed >= level.timeMs) {
+  if (elapsed >= timeMs) {
     lockInChoice(true);
     return;
   }
@@ -445,7 +411,7 @@ function lockInChoice(timedOut) {
   state.phase = "resolve";
   cancelAnimationFrame(state.timerRaf);
 
-  const round = state.rounds[state.index];
+  const round = state.round;
   const chosen = timedOut ? "" : round.choices[state.selected];
   const correct = chosen === round.answer;
   const tiles = [...root.querySelectorAll(".tile")];
@@ -464,7 +430,12 @@ function lockInChoice(timedOut) {
   if (correct) {
     state.score += 1;
     if (hero) hero.classList.add("safe");
-    if (feedback) feedback.textContent = `Gut! ${round.learn}`;
+    const nextLevel = Math.floor((state.index + 1) / 5) + 1;
+    if (feedback) {
+      feedback.textContent = nextLevel > round.level
+        ? `Gut! ${round.learn} Nível ${nextLevel}, mais rápido.`
+        : `Gut! ${round.learn}`;
+    }
   } else {
     state.lives -= 1;
     if (hero) hero.classList.add("fall");
@@ -476,6 +447,10 @@ function lockInChoice(timedOut) {
   }
 
   state.nextTimer = window.setTimeout(() => {
+    if (!correct) {
+      renderResult();
+      return;
+    }
     state.index += 1;
     renderRound();
   }, correct ? 900 : 1200);
@@ -484,22 +459,19 @@ function lockInChoice(timedOut) {
 function renderResult() {
   state.phase = "result";
   cancelAnimationFrame(state.timerRaf);
-  const total = state.rounds.length;
-  const percent = total ? Math.round((state.score / total) * 100) : 0;
-  let message = "Gut gemakht!";
-  if (state.lives <= 0) message = "O chão cedeu. Tente de novo.";
-  else if (percent < 40) message = "Quase! Tente de novo no fácil.";
-  else if (percent < 70) message = "Yo! Você está pegando o jeito.";
-  else if (percent < 100) message = "Mamesh gut! Quase perfeito.";
-  else message = "Campeão da biblioteca!";
+  const level = state.round ? state.round.level : 1;
+  let message = "O chão cedeu. Tente de novo.";
+  if (state.score >= 15) message = "Campeão da biblioteca!";
+  else if (state.score >= 10) message = "Mamesh gut! Você segurou bem o chão.";
+  else if (state.score >= 5) message = "Yo! Você está pegando o jeito.";
 
   root.innerHTML = `
     <section class="panel result">
       <p class="kicker">Fim da partida</p>
       <h2>Chão que Cai</h2>
       <p class="detail">${message}</p>
-      <div class="score">${state.score}/${total}</div>
-      <p class="detail">${LEVELS[state.level].name} · ${percent}%</p>
+      <div class="score">${state.score}</div>
+      <p class="detail">${state.score === 1 ? "1 acerto" : `${state.score} acertos`} · Nível ${level}</p>
       <div class="foot">
         <button type="button" class="done" id="again">Jogar de novo [ Enter ]</button>
         <button type="button" class="exit" id="menu">Menu [ Esc ]</button>
@@ -566,34 +538,14 @@ function onKey(event) {
 
   if (state.phase === "menu") {
     if (key === "Escape") {
-      if (state.step === "level") renderTopicStep();
-      else if (state.step === "topic") renderCharacterStep();
-      return;
-    }
-
-    if (state.step === "level") {
-      const ids = Object.keys(LEVELS);
-      if (key === "ArrowLeft" || key === "a" || key === "A") {
-        event.preventDefault();
-        state.menuIndex = (state.menuIndex + ids.length - 1) % ids.length;
-        state.level = ids[state.menuIndex];
-        renderLevelStep();
-      } else if (key === "ArrowRight" || key === "d" || key === "D") {
-        event.preventDefault();
-        state.menuIndex = (state.menuIndex + 1) % ids.length;
-        state.level = ids[state.menuIndex];
-        renderLevelStep();
-      } else if (key === "Enter" || key === " ") {
-        event.preventDefault();
-        startGame();
-      }
+      if (state.step === "topic") renderCharacterStep();
       return;
     }
 
     if (key === "Enter" || key === " ") {
       event.preventDefault();
       if (state.step === "character") renderTopicStep();
-      else if (state.step === "topic") renderLevelStep();
+      else if (state.step === "topic") startGame();
     }
     return;
   }
@@ -626,7 +578,7 @@ function onKey(event) {
     lockInChoice();
   } else if (/^[1-4]$/.test(key)) {
     const index = Number(key) - 1;
-    if (index < state.rounds[state.index].choices.length) {
+    if (state.round && index < state.round.choices.length) {
       state.selected = index;
       refreshHighlight();
       lockInChoice();
