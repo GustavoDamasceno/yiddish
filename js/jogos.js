@@ -4,12 +4,12 @@
    ============================================================ */
 
 function openGame(game) {
-  const url = game.href
-    ? new URL(game.href, window.location.href).href
-    : game.externalUrl;
-  if (!url) return;
-  const opened = window.open(url, "_blank");
-  if (opened) opened.opener = null;
+  if (game.externalUrl) {
+    window.open(game.externalUrl, "_blank", "noopener,noreferrer");
+    return;
+  }
+  if (!game.href) return;
+  window.location.href = new URL(game.href, window.location.href).href;
 }
 
 function createGameCard(game) {

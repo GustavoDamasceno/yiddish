@@ -81,15 +81,49 @@
   font-weight: 600;
 }
 
-.picker-label {
-  margin-top: 1.15rem;
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  border: 1px solid var(--game-line);
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  color: var(--game-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.steps li.current {
+  border-color: var(--game-accent);
+  background: var(--game-accent-soft);
+  color: var(--game-ink);
+}
+
+.chosen-character {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.9rem 0 0;
+  font-weight: 600;
+}
+
+.chosen-character .character-face {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
 }
 
 .characters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.65rem;
-  margin-top: 0.7rem;
+  margin-top: 0.9rem;
 }
 
 .character {

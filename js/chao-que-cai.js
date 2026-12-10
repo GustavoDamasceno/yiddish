@@ -87,6 +87,7 @@ const CHARACTERS = [
 
 const state = {
   phase: "menu",
+  step: "character",
   topic: "pronouns",
   level: "medium",
   character: "kadia",
@@ -94,7 +95,7 @@ const state = {
   rounds: [],
   index: 0,
   score: 0,
-  lives: 3,
+  lives: 1,
   selected: 0,
   locked: false,
   timerRaf: 0,
@@ -160,21 +161,45 @@ function characterFace(character) {
   return `<img src="${character.image}" alt="${escapeHtml(character.name)}">`;
 }
 
+function stepHeader(label) {
+  const steps = [
+    ["character", "Personagem"],
+    ["topic", "Tema"],
+    ["level", "Dificuldade"],
+  ];
+  return `
+    <p class="kicker">Prática de Yiddish</p>
+    <div class="head">
+      <div>
+        <h1>Chão que Cai</h1>
+        <p class="lead">${label}</p>
+      </div>
+    </div>
+    <ol class="steps">
+      ${steps
+        .map(
+          ([id, name], index) =>
+            `<li class="${state.step === id ? "current" : ""}">${index + 1}. ${name}</li>`
+        )
+        .join("")}
+    </ol>
+  `;
+}
+
 function renderMenu() {
+  state.step = "character";
+  renderCharacterStep();
+}
+
+function renderCharacterStep() {
   state.phase = "menu";
+  state.step = "character";
   cancelAnimationFrame(state.timerRaf);
   clearTimeout(state.nextTimer);
 
   root.innerHTML = `
     <section class="panel">
-      <p class="kicker">Prática de Yiddish</p>
-      <div class="head">
-        <div>
-          <h1>Chão que Cai</h1>
-          <p class="lead">Fique no chão certo. Se errar, o chão cai.</p>
-        </div>
-      </div>
-      <p class="picker-label">Escolha o personagem</p>
+      ${stepHeader("Escolha o personagem.")}
       <div class="characters" id="characters">
         ${CHARACTERS.map(
           (character) => `
@@ -185,6 +210,39 @@ function renderMenu() {
         ).join("")}
       </div>
       <p class="portrait-credit">Retratos: Sholem Aleichem, I. L. Peretz, Avrom Sutzkever e Moyshe Kulbak em domínio público. Kadia Molodowsky, foto de Epharim Erde, CC BY 3.0. Itzik Manger, foto de Boris Carmi, CC BY 4.0.</p>
+      <div class="foot">
+        <button type="button" class="done" id="next-step">Continuar [ Enter ]</button>
+        <span class="tip">${escapeHtml(currentCharacter().name)}</span>
+      </div>
+    </section>
+  `;
+
+  root.querySelectorAll("[data-character]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.character = button.dataset.character;
+      try {
+        localStorage.setItem("chao-que-cai-character", state.character);
+      } catch (error) {}
+      renderCharacterStep();
+    });
+  });
+
+  root.querySelector("#next-step").addEventListener("click", renderTopicStep);
+}
+
+function renderTopicStep() {
+  state.phase = "menu";
+  state.step = "topic";
+  cancelAnimationFrame(state.timerRaf);
+  clearTimeout(state.nextTimer);
+
+  root.innerHTML = `
+    <section class="panel">
+      ${stepHeader("Escolha o tema.")}
+      <p class="chosen-character">
+        <span class="character-face">${characterFace(currentCharacter())}</span>
+        <span>${escapeHtml(currentCharacter().name)}</span>
+      </p>
       <div class="topics" id="topics">
         ${Object.entries(TOPICS)
           .map(
@@ -200,6 +258,39 @@ function renderMenu() {
           <span>Pronomes, verbos, números e palavras</span>
         </button>
       </div>
+      <div class="foot">
+        <button type="button" class="exit" id="back-step">Voltar</button>
+        <button type="button" class="done" id="next-step">Continuar [ Enter ]</button>
+      </div>
+    </section>
+  `;
+
+  root.querySelectorAll("[data-topic]").forEach((button) => {
+    button.addEventListener("click", () => {
+      state.topic = button.dataset.topic;
+      renderTopicStep();
+    });
+  });
+
+  root.querySelector("#back-step").addEventListener("click", renderCharacterStep);
+  root.querySelector("#next-step").addEventListener("click", renderLevelStep);
+}
+
+function renderLevelStep() {
+  state.phase = "menu";
+  state.step = "level";
+  cancelAnimationFrame(state.timerRaf);
+  clearTimeout(state.nextTimer);
+
+  const topicName = state.topic === "mix" ? "Misturado" : TOPICS[state.topic].name;
+
+  root.innerHTML = `
+    <section class="panel">
+      ${stepHeader("Escolha a dificuldade.")}
+      <p class="chosen-character">
+        <span class="character-face">${characterFace(currentCharacter())}</span>
+        <span>${escapeHtml(currentCharacter().name)} · ${escapeHtml(topicName)}</span>
+      </p>
       <div class="levels" id="levels">
         ${Object.entries(LEVELS)
           .map(
@@ -212,37 +303,21 @@ function renderMenu() {
           .join("")}
       </div>
       <div class="foot">
+        <button type="button" class="exit" id="back-step">Voltar</button>
         <button type="button" class="done" id="start">Começar [ Enter ]</button>
-        <span class="tip">Escolha o tema e o nível</span>
       </div>
     </section>
   `;
-
-  root.querySelectorAll("[data-character]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.character = button.dataset.character;
-      try {
-        localStorage.setItem("chao-que-cai-character", state.character);
-      } catch (error) {}
-      renderMenu();
-    });
-  });
-
-  root.querySelectorAll("[data-topic]").forEach((button) => {
-    button.addEventListener("click", () => {
-      state.topic = button.dataset.topic;
-      renderMenu();
-    });
-  });
 
   root.querySelectorAll("[data-level]").forEach((button) => {
     button.addEventListener("click", () => {
       state.level = button.dataset.level;
       state.menuIndex = Number(button.dataset.index);
-      renderMenu();
+      renderLevelStep();
     });
   });
 
+  root.querySelector("#back-step").addEventListener("click", renderTopicStep);
   root.querySelector("#start").addEventListener("click", startGame);
 }
 
@@ -250,7 +325,7 @@ function startGame() {
   state.rounds = buildRounds(state.topic, state.level);
   state.index = 0;
   state.score = 0;
-  state.lives = 3;
+  state.lives = 1;
   renderRound();
 }
 
@@ -274,7 +349,7 @@ function renderRound() {
       <div class="head">
         <div>
           <h2>Chão que Cai</h2>
-          <p>${escapeHtml(currentCharacter().name)} · Rodada ${state.index + 1}/${state.rounds.length} · Acertos ${state.score} · Vidas ${state.lives}</p>
+          <p>${escapeHtml(currentCharacter().name)} · Rodada ${state.index + 1}/${state.rounds.length} · Acertos ${state.score} · 1 vida</p>
         </div>
       </div>
       <div class="prompt">
@@ -424,7 +499,7 @@ function renderResult() {
       <h2>Chão que Cai</h2>
       <p class="detail">${message}</p>
       <div class="score">${state.score}/${total}</div>
-      <p class="detail">${LEVELS[state.level].name} · ${percent}% · vidas restantes ${Math.max(0, state.lives)}</p>
+      <p class="detail">${LEVELS[state.level].name} · ${percent}%</p>
       <div class="foot">
         <button type="button" class="done" id="again">Jogar de novo [ Enter ]</button>
         <button type="button" class="exit" id="menu">Menu [ Esc ]</button>
@@ -490,20 +565,35 @@ function onKey(event) {
   }
 
   if (state.phase === "menu") {
-    const ids = Object.keys(LEVELS);
-    if (key === "ArrowLeft" || key === "a" || key === "A") {
+    if (key === "Escape") {
+      if (state.step === "level") renderTopicStep();
+      else if (state.step === "topic") renderCharacterStep();
+      return;
+    }
+
+    if (state.step === "level") {
+      const ids = Object.keys(LEVELS);
+      if (key === "ArrowLeft" || key === "a" || key === "A") {
+        event.preventDefault();
+        state.menuIndex = (state.menuIndex + ids.length - 1) % ids.length;
+        state.level = ids[state.menuIndex];
+        renderLevelStep();
+      } else if (key === "ArrowRight" || key === "d" || key === "D") {
+        event.preventDefault();
+        state.menuIndex = (state.menuIndex + 1) % ids.length;
+        state.level = ids[state.menuIndex];
+        renderLevelStep();
+      } else if (key === "Enter" || key === " ") {
+        event.preventDefault();
+        startGame();
+      }
+      return;
+    }
+
+    if (key === "Enter" || key === " ") {
       event.preventDefault();
-      state.menuIndex = (state.menuIndex + ids.length - 1) % ids.length;
-      state.level = ids[state.menuIndex];
-      renderMenu();
-    } else if (key === "ArrowRight" || key === "d" || key === "D") {
-      event.preventDefault();
-      state.menuIndex = (state.menuIndex + 1) % ids.length;
-      state.level = ids[state.menuIndex];
-      renderMenu();
-    } else if (key === "Enter" || key === " ") {
-      event.preventDefault();
-      startGame();
+      if (state.step === "character") renderTopicStep();
+      else if (state.step === "topic") renderLevelStep();
     }
     return;
   }
