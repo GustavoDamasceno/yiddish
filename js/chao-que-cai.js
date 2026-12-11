@@ -8,7 +8,7 @@ const LEVEL_TIMES = [10000, 8000, 6200, 5000, 4000, 3200, 2600];
 const TOPICS = {
   pronouns: {
     name: "Pronomes",
-    tip: "ikh, mayn, mikh…",
+    tip: "ikh, du, er, zi…",
     askYi: "O que significa?",
     items: FALL_BANK.pronouns,
   },
@@ -121,7 +121,7 @@ function currentPace() {
 }
 
 function itemKey(item) {
-  return `${item.topic}:${item.yi}`;
+  return `${item.topic}:${item.id || item.yi}`;
 }
 
 function drawItem(pool) {
@@ -178,7 +178,7 @@ function buildRound(topicId) {
 
   return {
     prompt: askPortuguese ? item.pt : item.yi,
-    sub: askPortuguese ? "Como se diz em iídiche?" : topic.askYi,
+    sub: askPortuguese ? "Como se diz em iídiche?" : item.ask || topic.askYi,
     answer,
     choices: shuffle([answer, ...distractors]),
     learn: `${item.yi} = ${item.pt}`,

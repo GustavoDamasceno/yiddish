@@ -77,99 +77,159 @@ function fallNumberItems() {
   return items;
 }
 
-const FALL_BANK = {
-  pronouns: [
+function fallPronounItems() {
+  const items = [
+    { id: "ikh", yi: "ikh", pt: "eu", ask: "Quem é?" },
+    { id: "du", yi: "du", pt: "você", ask: "Quem é?" },
+    { id: "er", yi: "er", pt: "ele", ask: "Quem é?" },
+    { id: "zi", yi: "zi", pt: "ela", ask: "Quem é?" },
+    { id: "es", yi: "es", pt: "isso", ask: "Quem é?" },
+    { id: "mir", yi: "mir", pt: "nós", ask: "Quem é?" },
+    { id: "ir", yi: "ir", pt: "vocês", ask: "Quem é?" },
+    { id: "zey", yi: "zey", pt: "eles", ask: "Quem é?" },
+    { id: "men", yi: "men", pt: "a gente", ask: "Quem é?" },
+    { id: "mikh", yi: "mikh", pt: "a mim", ask: "O que significa?" },
+    { id: "dikh", yi: "dikh", pt: "a você", ask: "O que significa?" },
+    { id: "im", yi: "im", pt: "a ele", ask: "O que significa?" },
+    { id: "undz", yi: "undz", pt: "a nós", ask: "O que significa?" },
+    { id: "aykh", yi: "aykh", pt: "a vocês", ask: "O que significa?" },
+    { id: "zikh", yi: "zikh", pt: "a si", ask: "O que significa?" },
+    { id: "mayn", yi: "mayn", pt: "meu", ask: "O que significa?" },
+    { id: "dayn", yi: "dayn", pt: "seu", ask: "O que significa?" },
+    { id: "zayn", yi: "zayn", pt: "dele", ask: "O que significa?" },
+    { id: "undzer", yi: "undzer", pt: "nosso", ask: "O que significa?" },
+    { id: "ayer", yi: "ayer", pt: "de vocês", ask: "O que significa?" },
+    { id: "zeyer", yi: "zeyer", pt: "deles", ask: "O que significa?" },
+    { id: "mayne", yi: "mayne", pt: "meus", ask: "O que significa?" },
+    { id: "dayne", yi: "dayne", pt: "seus", ask: "O que significa?" },
+    { id: "undzere", yi: "undzere", pt: "nossos", ask: "O que significa?" },
+    { id: "der", yi: "der", pt: "o", ask: "O que significa?" },
+    { id: "di", yi: "di", pt: "a", ask: "O que significa?" },
+    { id: "dos", yi: "dos", pt: "o, no neutro", ask: "O que significa?" },
+    { id: "ot-der", yi: "ot der", pt: "este", ask: "O que significa?" },
+    { id: "ot-di", yi: "ot di", pt: "esta", ask: "O que significa?" },
+    { id: "ot-dos", yi: "ot dos", pt: "isto", ask: "O que significa?" },
+    { id: "yener", yi: "yener", pt: "aquele", ask: "O que significa?" },
+    { id: "yene", yi: "yene", pt: "aquela", ask: "O que significa?" },
+    { id: "yents", yi: "yents", pt: "aquilo", ask: "O que significa?" },
+  ];
+
+  const verbs = [
+    { stem: "lern", pt: ["estudo", "estuda", "estuda", "estuda", "estudamos", "estudam", "estudam"], forms: ["lern", "lernst", "lernt", "lernt", "lernen", "lernt", "lernen"] },
+    { stem: "leyen", pt: ["leio", "lê", "lê", "lê", "lemos", "leem", "leem"], forms: ["leyen", "leyenst", "leyent", "leyent", "leyenen", "leyent", "leyenen"] },
+    { stem: "shrayb", pt: ["escrevo", "escreve", "escreve", "escreve", "escrevemos", "escrevem", "escrevem"], forms: ["shrayb", "shraybst", "shraybt", "shraybt", "shraybn", "shraybt", "shraybn"] },
+    { stem: "red", pt: ["falo", "fala", "fala", "fala", "falamos", "falam", "falam"], forms: ["red", "redst", "redt", "redt", "redn", "redt", "redn"] },
+    { stem: "kum", pt: ["venho", "vem", "vem", "vem", "vimos", "vêm", "vêm"], forms: ["kum", "kumst", "kumt", "kumt", "kumen", "kumt", "kumen"] },
+    { stem: "gey", pt: ["vou", "vai", "vai", "vai", "vamos", "vão", "vão"], forms: ["gey", "geyst", "geyt", "geyt", "geyen", "geyt", "geyen"] },
+    { stem: "es", pt: ["como", "come", "come", "come", "comemos", "comem", "comem"], forms: ["es", "est", "est", "est", "esn", "est", "esn"] },
+    { stem: "arbet", pt: ["trabalho", "trabalha", "trabalha", "trabalha", "trabalhamos", "trabalham", "trabalham"], forms: ["arbet", "arbetst", "arbet", "arbet", "arbetn", "arbet", "arbetn"] },
+  ];
+  const people = [
     { yi: "ikh", pt: "eu" },
     { yi: "du", pt: "você" },
     { yi: "er", pt: "ele" },
     { yi: "zi", pt: "ela" },
-    { yi: "es", pt: "isso" },
     { yi: "mir", pt: "nós" },
     { yi: "ir", pt: "vocês" },
     { yi: "zey", pt: "eles" },
-    { yi: "men", pt: "a gente" },
-    { yi: "mikh", pt: "me" },
-    { yi: "dikh", pt: "te" },
-    { yi: "im", pt: "ele, como objeto" },
-    { yi: "undz", pt: "nos" },
-    { yi: "aykh", pt: "vos" },
-    { yi: "zikh", pt: "se" },
-    { yi: "mayn", pt: "meu" },
-    { yi: "dayn", pt: "teu" },
-    { yi: "zayn", pt: "dele" },
-    { yi: "undzer", pt: "nosso" },
-    { yi: "ayer", pt: "vosso" },
-    { yi: "zeyer", pt: "deles" },
-    { yi: "mayne", pt: "meus" },
-    { yi: "dayne", pt: "teus" },
-    { yi: "undzere", pt: "nossos" },
-    { yi: "zayne", pt: "dele, no plural" },
-    { yi: "der", pt: "o" },
-    { yi: "di", pt: "a" },
-    { yi: "dos", pt: "o neutro" },
-    { yi: "a", pt: "um" },
-    { yi: "an", pt: "um, antes de vogal" },
-    { yi: "keyn", pt: "nenhum" },
-    { yi: "yeder", pt: "cada" },
-    { yi: "ale", pt: "todos" },
-    { yi: "alts", pt: "tudo" },
-    { yi: "epes", pt: "algo" },
-    { yi: "gornisht", pt: "nada" },
-    { yi: "keyner", pt: "ninguém" },
-    { yi: "emetser", pt: "alguém" },
-    { yi: "ver", pt: "quem" },
-    { yi: "vos", pt: "o que" },
-    { yi: "vu", pt: "onde" },
-    { yi: "ven", pt: "quando" },
-    { yi: "vi", pt: "como" },
-    { yi: "far vos", pt: "por que" },
-    { yi: "vifl", pt: "quanto" },
-    { yi: "velkher", pt: "qual" },
-    { yi: "yener", pt: "aquele" },
-    { yi: "yene", pt: "aquela" },
-    { yi: "yents", pt: "aquilo" },
-    { yi: "ot der", pt: "este" },
-    { yi: "ot di", pt: "esta" },
-    { yi: "ot dos", pt: "isto" },
-    { yi: "afile", pt: "até mesmo" },
-    { yi: "zikh aleyn", pt: "si mesmo" },
-    { yi: "ale yorn", pt: "todos os anos" },
-    { yi: "yeder eyner", pt: "cada um" },
-    { yi: "keyn zakh", pt: "nenhuma coisa" },
-    { yi: "epes ander", pt: "outra coisa" },
-    { yi: "der zelber", pt: "o mesmo" },
-    { yi: "di zelbe", pt: "a mesma" },
-    { yi: "dos zelbe", pt: "o mesmo, neutro" },
-    { yi: "an anderer", pt: "outro" },
-    { yi: "an andere", pt: "outra" },
-    { yi: "an anders", pt: "outro, neutro" },
-    { yi: "bay mir", pt: "comigo" },
-    { yi: "bay dir", pt: "contigo" },
-    { yi: "bay im", pt: "com ele" },
-    { yi: "bay undz", pt: "conosco" },
-    { yi: "far mir", pt: "para mim" },
-    { yi: "far dir", pt: "para ti" },
-    { yi: "far im", pt: "para ele" },
-    { yi: "far ir", pt: "para ela" },
-    { yi: "far undz", pt: "para nós" },
-    { yi: "mit mir", pt: "junto comigo" },
-    { yi: "mit dir", pt: "junto contigo" },
-    { yi: "mit undz", pt: "junto conosco" },
-    { yi: "tsu mir", pt: "a mim" },
-    { yi: "tsu dir", pt: "a ti" },
-    { yi: "tsu im", pt: "a ele" },
-    { yi: "tsu ir", pt: "a ela" },
-    { yi: "fun mir", pt: "de mim" },
-    { yi: "fun dir", pt: "de ti" },
-    { yi: "fun im", pt: "dele, origem" },
-    { yi: "fun ir", pt: "dela" },
-    { yi: "mayn bruder", pt: "meu irmão" },
-    { yi: "dayn shvester", pt: "tua irmã" },
-    { yi: "zayn bukh", pt: "o livro dele" },
-    { yi: "undzer hoyz", pt: "nossa casa" },
-    { yi: "zeyer mame", pt: "a mãe deles" },
-    { yi: "ayer tate", pt: "o pai de vocês" },
-  ],
+  ];
+
+  verbs.forEach((verb) => {
+    people.forEach((person, index) => {
+      items.push({
+        id: `${person.yi}-${verb.stem}`,
+        yi: `${person.yi} ${verb.forms[index]}`,
+        pt: `${person.pt} ${verb.pt[index]}`,
+        ask: "O que significa?",
+      });
+    });
+  });
+
+  const possessives = [
+    { yi: "mayn", plural: "mayne", agree: true, m: "meu", f: "minha", mp: "meus", fp: "minhas" },
+    { yi: "dayn", plural: "dayne", agree: true, m: "seu", f: "sua", mp: "seus", fp: "suas" },
+    { yi: "zayn", plural: "zayne", of: "dele" },
+    { yi: "ir", plural: "ire", of: "dela" },
+    { yi: "undzer", plural: "undzere", agree: true, m: "nosso", f: "nossa", mp: "nossos", fp: "nossas" },
+    { yi: "ayer", plural: "ayere", of: "de vocês" },
+    { yi: "zeyer", plural: "zeyere", of: "deles" },
+  ];
+  const nouns = [
+    { yi: "bukh", plural: "bikher", pt: "livro", ptPlural: "livros", f: false },
+    { yi: "hoyz", plural: "hayzer", pt: "casa", ptPlural: "casas", f: true },
+    { yi: "nomen", plural: "nemen", pt: "nome", ptPlural: "nomes", f: false },
+    { yi: "bruder", plural: "brider", pt: "irmão", ptPlural: "irmãos", f: false },
+    { yi: "shvester", plural: "shvester", pt: "irmã", ptPlural: "irmãs", f: true },
+    { yi: "kind", plural: "kinder", pt: "criança", ptPlural: "crianças", f: true },
+    { yi: "fraynd", plural: "fraynd", pt: "amigo", ptPlural: "amigos", f: false },
+    { yi: "tish", plural: "tishn", pt: "mesa", ptPlural: "mesas", f: true },
+    { yi: "fenster", plural: "fenster", pt: "janela", ptPlural: "janelas", f: true },
+    { yi: "hunt", plural: "hint", pt: "cachorro", ptPlural: "cachorros", f: false },
+    { yi: "lid", plural: "lider", pt: "canção", ptPlural: "canções", f: true },
+    { yi: "hemd", plural: "hemder", pt: "camisa", ptPlural: "camisas", f: true },
+  ];
+
+  possessives.forEach((form) => {
+    nouns.forEach((noun) => {
+      const singularPt = form.agree
+        ? `${noun.f ? form.f : form.m} ${noun.pt}`
+        : `${noun.f ? "a" : "o"} ${noun.pt} ${form.of}`;
+      const pluralPt = form.agree
+        ? `${noun.f ? form.fp : form.mp} ${noun.ptPlural}`
+        : `${noun.f ? "as" : "os"} ${noun.ptPlural} ${form.of}`;
+      items.push({
+        id: `${form.yi}-${noun.yi}`,
+        yi: `${form.yi} ${noun.yi}`,
+        pt: singularPt,
+        ask: "O que significa?",
+      });
+      items.push({
+        id: `${form.plural}-${noun.plural}-${noun.yi}`,
+        yi: `${form.plural} ${noun.plural}`,
+        pt: pluralPt,
+        ask: "O que significa?",
+      });
+    });
+  });
+
+  [
+    ["far mir", "para mim"],
+    ["far dir", "para você"],
+    ["far im", "para ele"],
+    ["far ir", "para ela"],
+    ["far undz", "para nós"],
+    ["far aykh", "para vocês"],
+    ["far zey", "para eles"],
+    ["mit mir", "comigo"],
+    ["mit dir", "com você"],
+    ["mit im", "com ele"],
+    ["mit ir", "com ela"],
+    ["mit undz", "conosco"],
+    ["mit aykh", "com vocês"],
+    ["mit zey", "com eles"],
+    ["fun mir", "de mim"],
+    ["fun dir", "de você"],
+    ["fun im", "vindo dele"],
+    ["fun ir", "vindo dela"],
+    ["fun undz", "de nós"],
+    ["fun aykh", "vindo de vocês"],
+    ["fun zey", "vindo deles"],
+    ["tsu mir", "até mim"],
+    ["tsu dir", "até você"],
+    ["tsu im", "até ele"],
+    ["tsu ir", "até ela"],
+    ["tsu undz", "até nós"],
+    ["tsu aykh", "até vocês"],
+    ["tsu zey", "até eles"],
+  ].forEach(([yi, pt]) => {
+    items.push({ id: yi, yi, pt, ask: "O que significa?" });
+  });
+
+  return items;
+}
+
+const FALL_BANK = {
+  pronouns: fallPronounItems(),
   verbs: [
     { yi: "zayn", pt: "ser" },
     { yi: "hobn", pt: "ter" },
