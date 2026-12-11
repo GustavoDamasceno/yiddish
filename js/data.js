@@ -609,6 +609,14 @@ const games = [
     href: "chao-que-cai.html",
     image: "img/chao-que-cai.svg",
   },
+  {
+    id: "forca",
+    title: "Jogo da forca",
+    description:
+      "Uma palavra em iídiche aparece escondida. Chute letras; cada erro desenha a forca.",
+    href: "forca.html",
+    image: "img/forca.svg",
+  },
 ];
 
 const learningPath = [

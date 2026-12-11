@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Jogo da forca">
+  <rect width="640" height="360" fill="#eef6fb"/>
+  <circle cx="92" cy="58" r="26" fill="#ffffff" opacity="0.85"/>
+  <circle cx="122" cy="50" r="18" fill="#ffffff" opacity="0.7"/>
+  <ellipse cx="214" cy="318" rx="118" ry="10" fill="#2e4a6f" opacity="0.12"/>
+  <rect x="78" y="286" width="176" height="24" rx="10" fill="#734a2b" stroke="#5c3b22" stroke-width="2"/>
+  <rect x="104" y="62" width="28" height="228" rx="10" fill="#8a5a34" stroke="#5c3b22" stroke-width="2"/>
+  <path d="M112 96v168" stroke="#5c3b22" stroke-width="2" opacity="0.28" stroke-linecap="round"/>
+  <path d="M122 90v178" stroke="#5c3b22" stroke-width="2" opacity="0.22" stroke-linecap="round"/>
+  <rect x="112" y="52" width="196" height="26" rx="10" fill="#96643a" stroke="#5c3b22" stroke-width="2"/>
+  <path d="M132 118l52-42" stroke="#6d4528" stroke-width="8" stroke-linecap="round"/>
+  <path d="M286 78v28" stroke="#c4a574" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="286" cy="110" r="5" fill="#b08958"/>
+  <circle cx="286" cy="138" r="26" fill="#f3d2b5" stroke="#2e4a6f" stroke-width="3"/>
+  <circle cx="277" cy="134" r="2.6" fill="#2e4a6f"/>
+  <circle cx="295" cy="134" r="2.6" fill="#2e4a6f"/>
+  <path d="M276 148c6 5 14 5 20 0" fill="none" stroke="#2e4a6f" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M286 164v12" stroke="#2e4a6f" stroke-width="5" stroke-linecap="round"/>
+  <rect x="262" y="174" width="48" height="62" rx="10" fill="#3d6f9c" stroke="#2e4a6f" stroke-width="2.4"/>
+  <path d="M286 180v50" stroke="#ffffff" stroke-width="2" opacity="0.35"/>
+  <path d="M262 188c-18 8-28 22-32 38" fill="none" stroke="#2e4a6f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M310 188c18 8 28 22 32 38" fill="none" stroke="#2e4a6f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M274 234c-6 18-12 32-18 46" fill="none" stroke="#2e4a6f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M298 234c6 18 12 32 18 46" fill="none" stroke="#2e4a6f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M244 280h24c3 0 4 4 2 6h-28c-3-2-2-6 2-6z" fill="#2e4a6f"/>
+  <path d="M304 280h24c3 0 4 4 2 6h-28c-3-2-2-6 2-6z" fill="#2e4a6f"/>
+  <text x="478" y="168" text-anchor="middle" fill="#2e4a6f" font-family="Georgia, serif" font-size="40">_ _ _ _</text>
+  <text x="478" y="206" text-anchor="middle" fill="#5a6578" font-family="Segoe UI, sans-serif" font-size="18">palavra</text>
+</svg>
