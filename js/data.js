@@ -613,7 +613,7 @@ const games = [
     id: "forca",
     title: "Jogo da forca",
     description:
-      "Uma palavra em iídiche aparece escondida. Chute letras; cada erro desenha a forca.",
+      "Uma palavra em Yiddish aparece escondida. Chute letras; cada erro desenha a forca.",
     href: "forca.html",
     image: "img/forca.svg",
   },
@@ -858,7 +858,7 @@ const films = [
     image: "img/AmericanMatchmaker.png",
     driveId: "1dmsKHcZ_iP75LvKfJnpd9oAIPsnXJHNJ",
     description:
-      "Comédia romântica musical em Yiddish de 1940, dirigida por Edgar G. Ulmer e estrelada por Leo Fuchs, conhecido como \"o Fred Astaire iídiche\".",
+      "Comédia romântica musical em Yiddish de 1940, dirigida por Edgar G. Ulmer e estrelada por Leo Fuchs, conhecido como \"o Fred Astaire Yiddish\".",
   },
   {
     id: "yidl-mitn-fidl",

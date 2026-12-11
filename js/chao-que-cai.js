@@ -178,7 +178,7 @@ function buildRound(topicId) {
 
   return {
     prompt: askPortuguese ? item.pt : item.yi,
-    sub: askPortuguese ? "Como se diz em iídiche?" : item.ask || topic.askYi,
+    sub: askPortuguese ? "Como se diz em Yiddish?" : item.ask || topic.askYi,
     answer,
     choices: shuffle([answer, ...distractors]),
     learn: `${item.yi} = ${item.pt}`,
