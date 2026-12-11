@@ -3,76 +3,54 @@
    Fique no chão certo. Se errar, o chão cai.
    ============================================================ */
 
-const START_TIME_MS = 12000;
-const MIN_TIME_MS = 3500;
-const TIME_STEP_MS = 1500;
+const LEVEL_TIMES = [10000, 8000, 6200, 5000, 4000, 3200, 2600];
 
 const TOPICS = {
   pronouns: {
     name: "Pronomes",
-    tip: "ikh, du, er, zi…",
-    askYi: "Quem é?",
-    items: [
-      { yi: "ikh", pt: "eu" },
-      { yi: "du", pt: "você" },
-      { yi: "er", pt: "ele" },
-      { yi: "zi", pt: "ela" },
-      { yi: "es", pt: "isso" },
-      { yi: "mir", pt: "nós" },
-      { yi: "ir", pt: "vocês" },
-      { yi: "zey", pt: "eles" },
-    ],
+    tip: "ikh, mayn, mikh…",
+    askYi: "O que significa?",
+    items: FALL_BANK.pronouns,
   },
   verbs: {
     name: "Verbos",
     tip: "zayn, hobn, geyn…",
     askYi: "O que significa?",
-    items: [
-      { yi: "zayn", pt: "ser" },
-      { yi: "hobn", pt: "ter" },
-      { yi: "geyn", pt: "ir" },
-      { yi: "kumen", pt: "vir" },
-      { yi: "redn", pt: "falar" },
-      { yi: "esn", pt: "comer" },
-      { yi: "trinken", pt: "beber" },
-      { yi: "lernen", pt: "estudar" },
-    ],
+    items: FALL_BANK.verbs,
   },
   numbers: {
     name: "Números",
-    tip: "eyns até tsen",
+    tip: "nul até hundert",
     askYi: "Qual número?",
-    items: [
-      { yi: "eyns", pt: "1" },
-      { yi: "tsvey", pt: "2" },
-      { yi: "dray", pt: "3" },
-      { yi: "fir", pt: "4" },
-      { yi: "finf", pt: "5" },
-      { yi: "zeks", pt: "6" },
-      { yi: "zibn", pt: "7" },
-      { yi: "akht", pt: "8" },
-      { yi: "nayn", pt: "9" },
-      { yi: "tsen", pt: "10" },
-    ],
+    items: FALL_BANK.numbers,
   },
   words: {
     name: "Palavras",
     tip: "vaser, broyt, hoyz…",
     askYi: "O que significa?",
-    items: [
-      { yi: "vaser", pt: "água" },
-      { yi: "broyt", pt: "pão" },
-      { yi: "hoyz", pt: "casa" },
-      { yi: "bukh", pt: "livro" },
-      { yi: "a dank", pt: "obrigado" },
-      { yi: "gut", pt: "bom" },
-      { yi: "yo", pt: "sim" },
-      { yi: "neyn", pt: "não" },
-      { yi: "mame", pt: "mãe" },
-      { yi: "tate", pt: "pai" },
-    ],
+    items: FALL_BANK.words,
+  },
+  colors: {
+    name: "Cores",
+    tip: "royt, bloy, grin…",
+    askYi: "Qual cor?",
+    items: FALL_BANK.colors,
   },
 };
+
+const COLOR_SWATCHES = Object.fromEntries(
+  TOPICS.colors.items.flatMap((item) => [
+    [item.yi, item.swatch],
+    [item.pt, item.swatch],
+  ])
+);
+
+function colorSwatch(label) {
+  const color = COLOR_SWATCHES[label];
+  if (!color) return "";
+  const light = ["vays", "branco", "gel", "amarelo", "bezh", "bege", "krem", "creme", "zilber", "prateado", "hell gel", "amarelo-claro", "hell gro", "cinza-claro", "shney vays", "branco-neve", "zamd gel", "areia"].includes(label);
+  return `<span class="color-swatch${light ? " color-swatch--light" : ""}" style="background:${color}" aria-hidden="true"></span>`;
+}
 
 const CHARACTERS = [
   { id: "sholem", name: "Sholem Aleichem", image: "../img/rosto-sholem.png" },
@@ -90,6 +68,7 @@ const state = {
   character: "kadia",
   round: null,
   lastYi: "",
+  deck: [],
   index: 0,
   score: 0,
   lives: 1,
@@ -126,28 +105,75 @@ function topicItems(topicId) {
   );
 }
 
+function choicesForLevel(level) {
+  return level === 1 ? 2 : level === 2 ? 3 : 4;
+}
+
+function timeForLevel(level) {
+  const base = LEVEL_TIMES[Math.min(level, LEVEL_TIMES.length) - 1];
+  const extra = Math.max(0, level - LEVEL_TIMES.length);
+  return Math.max(1800, base - extra * 200);
+}
+
 function currentPace() {
   const level = Math.floor(state.index / 5) + 1;
-  const choices = Math.min(4, level + 1);
-  const timeMs = Math.max(MIN_TIME_MS, START_TIME_MS - (level - 1) * TIME_STEP_MS);
-  return { level, choices, timeMs };
+  return { level, choices: choicesForLevel(level), timeMs: timeForLevel(level) };
+}
+
+function itemKey(item) {
+  return `${item.topic}:${item.yi}`;
+}
+
+function drawItem(pool) {
+  if (!state.deck.length) {
+    state.deck = shuffle(pool);
+    if (state.lastYi && state.deck.length > 1 && itemKey(state.deck[0]) === state.lastYi) {
+      [state.deck[0], state.deck[1]] = [state.deck[1], state.deck[0]];
+    }
+  }
+  const item = state.deck.shift();
+  state.lastYi = itemKey(item);
+  return item;
+}
+
+function pickDistractors(item, sameTopic, count, level, askPortuguese) {
+  const labelOf = (other) => (askPortuguese ? other.yi : other.pt);
+  const ranked = sameTopic
+    .filter((other) => labelOf(other) !== (askPortuguese ? item.yi : item.pt))
+    .map((other) => {
+      let score = Math.random();
+      if (level >= 3 && other.yi[0] === item.yi[0]) score += 2;
+      if (level >= 3 && Math.abs(other.yi.length - item.yi.length) <= 1) score += 1;
+      if (level >= 4 && item.topic === "numbers") {
+        const diff = Math.abs(Number(item.pt) - Number(other.pt));
+        if (Number.isFinite(diff)) score += Math.max(0, 10 - diff);
+      }
+      if (level >= 5 && other.pt[0] === item.pt[0]) score += 2;
+      return { other, score };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  const picked = [];
+  const used = new Set([askPortuguese ? item.yi : item.pt]);
+  ranked.forEach(({ other }) => {
+    const label = labelOf(other);
+    if (picked.length >= count || used.has(label)) return;
+    used.add(label);
+    picked.push(label);
+  });
+  return picked;
 }
 
 function buildRound(topicId) {
   const pace = currentPace();
   const pool = topicItems(topicId);
-  const fresh = state.lastYi ? pool.filter((item) => item.yi !== state.lastYi) : pool;
-  const candidates = fresh.length ? fresh : pool;
-  const item = candidates[Math.floor(Math.random() * candidates.length)];
-  state.lastYi = item.yi;
+  const item = drawItem(pool);
 
   const sameTopic = pool.filter((other) => other.topic === item.topic && other.yi !== item.yi);
   const askPortuguese = state.index % 2 === 1;
   const answer = askPortuguese ? item.yi : item.pt;
   const choiceCount = Math.min(pace.choices, sameTopic.length + 1);
-  const distractors = shuffle(sameTopic)
-    .slice(0, choiceCount - 1)
-    .map((other) => (askPortuguese ? other.yi : other.pt));
+  const distractors = pickDistractors(item, sameTopic, choiceCount - 1, pace.level, askPortuguese);
   const topic = TOPICS[item.topic];
 
   return {
@@ -156,6 +182,9 @@ function buildRound(topicId) {
     answer,
     choices: shuffle([answer, ...distractors]),
     learn: `${item.yi} = ${item.pt}`,
+    topic: item.topic,
+    askPortuguese,
+    swatch: item.swatch || "",
     level: pace.level,
     timeMs: pace.timeMs,
   };
@@ -262,7 +291,7 @@ function renderTopicStep() {
           .join("")}
         <button type="button" class="topic${state.topic === "mix" ? " selected" : ""}" data-topic="mix">
           <strong>Misturado</strong>
-          <span>Pronomes, verbos, números e palavras</span>
+          <span>Pronomes, verbos, números, palavras e cores</span>
         </button>
       </div>
       <p class="lead">A partida segue até um erro. A cada 5 perguntas o nível sobe e o tempo fica mais rápido.</p>
@@ -289,6 +318,7 @@ function startGame() {
   state.score = 0;
   state.lives = 1;
   state.lastYi = "";
+  state.deck = [];
   state.round = null;
   renderRound();
 }
@@ -315,11 +345,11 @@ function renderRound() {
       <div class="head">
         <div>
           <h2>Chão que Cai</h2>
-          <p>${escapeHtml(currentCharacter().name)} · Pergunta ${state.index + 1} · Nível ${round.level} · Acertos ${state.score} · 1 vida</p>
+          <p>${escapeHtml(currentCharacter().name)} · Pergunta ${state.index + 1} · Nível ${round.level} · ${round.choices.length} opções · ${Math.round(round.timeMs / 100) / 10} s · Acertos ${state.score}</p>
         </div>
       </div>
       <div class="prompt">
-        <div class="big">${escapeHtml(round.prompt)}</div>
+        <div class="big">${round.topic === "colors" && round.askPortuguese ? colorSwatch(round.prompt) : ""}${escapeHtml(round.prompt)}</div>
         <div class="sub">${escapeHtml(round.sub)}</div>
       </div>
       <div class="timer"><i id="timer"></i></div>
@@ -345,7 +375,8 @@ function renderRound() {
     const button = document.createElement("button");
     button.type = "button";
     button.className = "tile";
-    button.innerHTML = `<span class="key">${index + 1}</span><span class="text">${escapeHtml(choice)}</span>`;
+    const showSwatch = round.topic === "colors" && !round.askPortuguese;
+    button.innerHTML = `<span class="key">${index + 1}</span><span class="text">${showSwatch ? colorSwatch(choice) : ""}${escapeHtml(choice)}</span>`;
     button.addEventListener("click", () => {
       if (state.locked) return;
       state.selected = index;
@@ -432,9 +463,11 @@ function lockInChoice(timedOut) {
     if (hero) hero.classList.add("safe");
     const nextLevel = Math.floor((state.index + 1) / 5) + 1;
     if (feedback) {
-      feedback.textContent = nextLevel > round.level
-        ? `Gut! ${round.learn} Nível ${nextLevel}, mais rápido.`
-        : `Gut! ${round.learn}`;
+      if (nextLevel > round.level) {
+        feedback.textContent = `Gut! ${round.learn} Nível ${nextLevel}: ${choicesForLevel(nextLevel)} opções, ${Math.round(timeForLevel(nextLevel) / 100) / 10} s.`;
+      } else {
+        feedback.textContent = `Gut! ${round.learn}`;
+      }
     }
   } else {
     state.lives -= 1;
