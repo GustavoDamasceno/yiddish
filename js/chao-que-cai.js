@@ -20,7 +20,7 @@ const TOPICS = {
   },
   numbers: {
     name: "Números",
-    tip: "nul até hundert",
+    tip: "nul, eyns, 1 + 1…",
     askYi: "Qual número?",
     items: FALL_BANK.numbers,
   },
@@ -136,6 +136,12 @@ function drawItem(pool) {
   return item;
 }
 
+function numberValue(item) {
+  if (Number.isFinite(item.value)) return item.value;
+  const parsed = Number(item.pt);
+  return Number.isFinite(parsed) ? parsed : NaN;
+}
+
 function pickDistractors(item, sameTopic, count, level, askPortuguese) {
   const labelOf = (other) => (askPortuguese ? other.yi : other.pt);
   const ranked = sameTopic
@@ -144,8 +150,8 @@ function pickDistractors(item, sameTopic, count, level, askPortuguese) {
       let score = Math.random();
       if (level >= 3 && other.yi[0] === item.yi[0]) score += 2;
       if (level >= 3 && Math.abs(other.yi.length - item.yi.length) <= 1) score += 1;
-      if (level >= 4 && item.topic === "numbers") {
-        const diff = Math.abs(Number(item.pt) - Number(other.pt));
+      if (item.topic === "numbers" && (item.math || level >= 4)) {
+        const diff = Math.abs(numberValue(item) - numberValue(other));
         if (Number.isFinite(diff)) score += Math.max(0, 10 - diff);
       }
       if (level >= 5 && other.pt[0] === item.pt[0]) score += 2;
@@ -169,8 +175,12 @@ function buildRound(topicId) {
   const pool = topicItems(topicId);
   const item = drawItem(pool);
 
-  const sameTopic = pool.filter((other) => other.topic === item.topic && other.yi !== item.yi);
-  const askPortuguese = state.index % 2 === 1;
+  const sameTopic = pool.filter((other) => {
+    if (other.topic !== item.topic || other.yi === item.yi) return false;
+    if (!item.math && other.math) return false;
+    return true;
+  });
+  const askPortuguese = item.math ? true : state.index % 2 === 1;
   const answer = askPortuguese ? item.yi : item.pt;
   const choiceCount = Math.min(pace.choices, sameTopic.length + 1);
   const distractors = pickDistractors(item, sameTopic, choiceCount - 1, pace.level, askPortuguese);
@@ -178,10 +188,10 @@ function buildRound(topicId) {
 
   return {
     prompt: askPortuguese ? item.pt : item.yi,
-    sub: askPortuguese ? "Como se diz em Yiddish?" : item.ask || topic.askYi,
+    sub: item.math ? "Qual o resultado?" : askPortuguese ? "Como se diz em Yiddish?" : item.ask || topic.askYi,
     answer,
     choices: shuffle([answer, ...distractors]),
-    learn: `${item.yi} = ${item.pt}`,
+    learn: item.math ? `${item.pt} = ${item.yi}` : `${item.yi} = ${item.pt}`,
     topic: item.topic,
     askPortuguese,
     swatch: item.swatch || "",

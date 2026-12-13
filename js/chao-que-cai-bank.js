@@ -56,13 +56,13 @@ function fallNumberName(value) {
 function fallNumberItems() {
   const items = [];
   for (let value = 0; value <= 100; value += 1) {
-    items.push({ yi: fallNumberName(value), pt: String(value) });
+    items.push({ yi: fallNumberName(value), pt: String(value), value });
   }
   items.push(
-    { yi: "tsvey hundert", pt: "200" },
-    { yi: "dray hundert", pt: "300" },
-    { yi: "finf hundert", pt: "500" },
-    { yi: "toyznt", pt: "1000" },
+    { yi: "tsvey hundert", pt: "200", value: 200 },
+    { yi: "dray hundert", pt: "300", value: 300 },
+    { yi: "finf hundert", pt: "500", value: 500 },
+    { yi: "toyznt", pt: "1000", value: 1000 },
     { yi: "ershter", pt: "primeiro" },
     { yi: "tsveyter", pt: "segundo" },
     { yi: "driter", pt: "terceiro" },
@@ -74,6 +74,80 @@ function fallNumberItems() {
     { yi: "nayner", pt: "nono" },
     { yi: "tsenter", pt: "décimo" }
   );
+  return items.concat(fallMathItems());
+}
+
+function fallMathItem(id, a, op, b, result) {
+  const symbol = op === "plus" ? "+" : op === "minus" ? "−" : "×";
+  return {
+    id,
+    yi: fallNumberName(result),
+    pt: `${a} ${symbol} ${b}`,
+    value: result,
+    math: true,
+    ask: "Qual o resultado?",
+  };
+}
+
+function fallMathItems() {
+  const items = [];
+  [
+    [1, 1],
+    [1, 2],
+    [2, 2],
+    [2, 3],
+    [3, 3],
+    [3, 4],
+    [4, 1],
+    [4, 2],
+    [4, 4],
+    [5, 1],
+    [5, 2],
+    [5, 5],
+    [6, 2],
+    [6, 3],
+    [7, 1],
+    [7, 2],
+    [8, 2],
+    [9, 1],
+    [10, 1],
+    [10, 2],
+    [0, 4],
+    [2, 8],
+  ].forEach(([a, b]) => {
+    items.push(fallMathItem(`math-${a}-plus-${b}`, a, "plus", b, a + b));
+  });
+  [
+    [2, 1],
+    [3, 1],
+    [4, 2],
+    [5, 2],
+    [5, 3],
+    [6, 2],
+    [6, 3],
+    [7, 3],
+    [8, 2],
+    [8, 4],
+    [9, 4],
+    [10, 1],
+    [10, 2],
+    [10, 5],
+    [4, 1],
+  ].forEach(([a, b]) => {
+    items.push(fallMathItem(`math-${a}-minus-${b}`, a, "minus", b, a - b));
+  });
+  [
+    [2, 2],
+    [2, 3],
+    [2, 4],
+    [2, 5],
+    [3, 3],
+    [3, 4],
+    [4, 2],
+    [5, 2],
+  ].forEach(([a, b]) => {
+    items.push(fallMathItem(`math-${a}-times-${b}`, a, "times", b, a * b));
+  });
   return items;
 }
 
@@ -113,117 +187,6 @@ function fallPronounItems() {
     { id: "yene", yi: "yene", pt: "aquela", ask: "O que significa?" },
     { id: "yents", yi: "yents", pt: "aquilo", ask: "O que significa?" },
   ];
-
-  const verbs = [
-    { stem: "lern", pt: ["estudo", "estuda", "estuda", "estuda", "estudamos", "estudam", "estudam"], forms: ["lern", "lernst", "lernt", "lernt", "lernen", "lernt", "lernen"] },
-    { stem: "leyen", pt: ["leio", "lê", "lê", "lê", "lemos", "leem", "leem"], forms: ["leyen", "leyenst", "leyent", "leyent", "leyenen", "leyent", "leyenen"] },
-    { stem: "shrayb", pt: ["escrevo", "escreve", "escreve", "escreve", "escrevemos", "escrevem", "escrevem"], forms: ["shrayb", "shraybst", "shraybt", "shraybt", "shraybn", "shraybt", "shraybn"] },
-    { stem: "red", pt: ["falo", "fala", "fala", "fala", "falamos", "falam", "falam"], forms: ["red", "redst", "redt", "redt", "redn", "redt", "redn"] },
-    { stem: "kum", pt: ["venho", "vem", "vem", "vem", "vimos", "vêm", "vêm"], forms: ["kum", "kumst", "kumt", "kumt", "kumen", "kumt", "kumen"] },
-    { stem: "gey", pt: ["vou", "vai", "vai", "vai", "vamos", "vão", "vão"], forms: ["gey", "geyst", "geyt", "geyt", "geyen", "geyt", "geyen"] },
-    { stem: "es", pt: ["como", "come", "come", "come", "comemos", "comem", "comem"], forms: ["es", "est", "est", "est", "esn", "est", "esn"] },
-    { stem: "arbet", pt: ["trabalho", "trabalha", "trabalha", "trabalha", "trabalhamos", "trabalham", "trabalham"], forms: ["arbet", "arbetst", "arbet", "arbet", "arbetn", "arbet", "arbetn"] },
-  ];
-  const people = [
-    { yi: "ikh", pt: "eu" },
-    { yi: "du", pt: "você" },
-    { yi: "er", pt: "ele" },
-    { yi: "zi", pt: "ela" },
-    { yi: "mir", pt: "nós" },
-    { yi: "ir", pt: "vocês" },
-    { yi: "zey", pt: "eles" },
-  ];
-
-  verbs.forEach((verb) => {
-    people.forEach((person, index) => {
-      items.push({
-        id: `${person.yi}-${verb.stem}`,
-        yi: `${person.yi} ${verb.forms[index]}`,
-        pt: `${person.pt} ${verb.pt[index]}`,
-        ask: "O que significa?",
-      });
-    });
-  });
-
-  const possessives = [
-    { yi: "mayn", plural: "mayne", agree: true, m: "meu", f: "minha", mp: "meus", fp: "minhas" },
-    { yi: "dayn", plural: "dayne", agree: true, m: "seu", f: "sua", mp: "seus", fp: "suas" },
-    { yi: "zayn", plural: "zayne", of: "dele" },
-    { yi: "ir", plural: "ire", of: "dela" },
-    { yi: "undzer", plural: "undzere", agree: true, m: "nosso", f: "nossa", mp: "nossos", fp: "nossas" },
-    { yi: "ayer", plural: "ayere", of: "de vocês" },
-    { yi: "zeyer", plural: "zeyere", of: "deles" },
-  ];
-  const nouns = [
-    { yi: "bukh", plural: "bikher", pt: "livro", ptPlural: "livros", f: false },
-    { yi: "hoyz", plural: "hayzer", pt: "casa", ptPlural: "casas", f: true },
-    { yi: "nomen", plural: "nemen", pt: "nome", ptPlural: "nomes", f: false },
-    { yi: "bruder", plural: "brider", pt: "irmão", ptPlural: "irmãos", f: false },
-    { yi: "shvester", plural: "shvester", pt: "irmã", ptPlural: "irmãs", f: true },
-    { yi: "kind", plural: "kinder", pt: "criança", ptPlural: "crianças", f: true },
-    { yi: "fraynd", plural: "fraynd", pt: "amigo", ptPlural: "amigos", f: false },
-    { yi: "tish", plural: "tishn", pt: "mesa", ptPlural: "mesas", f: true },
-    { yi: "fenster", plural: "fenster", pt: "janela", ptPlural: "janelas", f: true },
-    { yi: "hunt", plural: "hint", pt: "cachorro", ptPlural: "cachorros", f: false },
-    { yi: "lid", plural: "lider", pt: "canção", ptPlural: "canções", f: true },
-    { yi: "hemd", plural: "hemder", pt: "camisa", ptPlural: "camisas", f: true },
-  ];
-
-  possessives.forEach((form) => {
-    nouns.forEach((noun) => {
-      const singularPt = form.agree
-        ? `${noun.f ? form.f : form.m} ${noun.pt}`
-        : `${noun.f ? "a" : "o"} ${noun.pt} ${form.of}`;
-      const pluralPt = form.agree
-        ? `${noun.f ? form.fp : form.mp} ${noun.ptPlural}`
-        : `${noun.f ? "as" : "os"} ${noun.ptPlural} ${form.of}`;
-      items.push({
-        id: `${form.yi}-${noun.yi}`,
-        yi: `${form.yi} ${noun.yi}`,
-        pt: singularPt,
-        ask: "O que significa?",
-      });
-      items.push({
-        id: `${form.plural}-${noun.plural}-${noun.yi}`,
-        yi: `${form.plural} ${noun.plural}`,
-        pt: pluralPt,
-        ask: "O que significa?",
-      });
-    });
-  });
-
-  [
-    ["far mir", "para mim"],
-    ["far dir", "para você"],
-    ["far im", "para ele"],
-    ["far ir", "para ela"],
-    ["far undz", "para nós"],
-    ["far aykh", "para vocês"],
-    ["far zey", "para eles"],
-    ["mit mir", "comigo"],
-    ["mit dir", "com você"],
-    ["mit im", "com ele"],
-    ["mit ir", "com ela"],
-    ["mit undz", "conosco"],
-    ["mit aykh", "com vocês"],
-    ["mit zey", "com eles"],
-    ["fun mir", "de mim"],
-    ["fun dir", "de você"],
-    ["fun im", "vindo dele"],
-    ["fun ir", "vindo dela"],
-    ["fun undz", "de nós"],
-    ["fun aykh", "vindo de vocês"],
-    ["fun zey", "vindo deles"],
-    ["tsu mir", "até mim"],
-    ["tsu dir", "até você"],
-    ["tsu im", "até ele"],
-    ["tsu ir", "até ela"],
-    ["tsu undz", "até nós"],
-    ["tsu aykh", "até vocês"],
-    ["tsu zey", "até eles"],
-  ].forEach(([yi, pt]) => {
-    items.push({ id: yi, yi, pt, ask: "O que significa?" });
-  });
 
   return items;
 }
@@ -331,34 +294,6 @@ const FALL_BANK = {
     { yi: "aroysgeyn", pt: "sair" },
     { yi: "lib hobn", pt: "amar" },
     { yi: "moykhl zayn", pt: "desculpar" },
-    { yi: "ikh bin", pt: "eu sou" },
-    { yi: "du bist", pt: "você é" },
-    { yi: "er iz", pt: "ele é" },
-    { yi: "mir zaynen", pt: "nós somos" },
-    { yi: "ikh hob", pt: "eu tenho" },
-    { yi: "du host", pt: "você tem" },
-    { yi: "zi hot", pt: "ela tem" },
-    { yi: "ikh gey", pt: "eu vou" },
-    { yi: "du geyst", pt: "você vai" },
-    { yi: "er geyt", pt: "ele vai" },
-    { yi: "ikh kum", pt: "eu venho" },
-    { yi: "ikh red", pt: "eu falo" },
-    { yi: "ikh es", pt: "eu como" },
-    { yi: "ikh trink", pt: "eu bebo" },
-    { yi: "ikh lern", pt: "eu estudo" },
-    { yi: "ikh vil", pt: "eu quero" },
-    { yi: "ikh ken", pt: "eu posso" },
-    { yi: "ikh muz", pt: "eu devo" },
-    { yi: "ikh darf", pt: "eu preciso" },
-    { yi: "ikh veys", pt: "eu sei" },
-    { yi: "ikh ze", pt: "eu vejo" },
-    { yi: "ikh her", pt: "eu ouço" },
-    { yi: "ikh shrayb", pt: "eu escrevo" },
-    { yi: "ikh leyen", pt: "eu leio" },
-    { yi: "ikh shlof", pt: "eu durmo" },
-    { yi: "ikh arbet", pt: "eu trabalho" },
-    { yi: "ikh voyon", pt: "eu moro" },
-    { yi: "ikh heys", pt: "eu me chamo" },
   ],
   numbers: fallNumberItems(),
   words: [
@@ -407,7 +342,7 @@ const FALL_BANK = {
     { yi: "barg", pt: "montanha" },
     { yi: "feld", pt: "campo" },
     { yi: "himl", pt: "céu" },
-    { yi: "di zun", pt: "o sol" },
+    { yi: "zunenshayn", pt: "sol" },
     { yi: "levone", pt: "lua" },
     { yi: "shtern", pt: "estrela" },
     { yi: "regn", pt: "chuva" },
@@ -445,7 +380,7 @@ const FALL_BANK = {
     { yi: "ovnt", pt: "tarde" },
     { yi: "haynt", pt: "hoje" },
     { yi: "nekhtn", pt: "ontem" },
-    { yi: "morgn fri", pt: "amanhã" },
+    { yi: "ibermorgn", pt: "depois de amanhã" },
     { yi: "vokh", pt: "semana" },
     { yi: "khoydesh", pt: "mês" },
     { yi: "yor", pt: "ano" },
@@ -590,14 +525,7 @@ const FALL_BANK = {
     { yi: "talmid", pt: "aluno" },
     { yi: "shnayder", pt: "alfaiate" },
     { yi: "beker", pt: "padeiro" },
-    { yi: "guter morgn", pt: "bom dia" },
-    { yi: "gute nakht", pt: "boa noite" },
-    { yi: "a gut yor", pt: "um bom ano" },
-    { yi: "mazl tov", pt: "parabéns" },
-    { yi: "zay gezunt", pt: "fique bem" },
-    { yi: "biz morgn", pt: "até amanhã" },
-    { yi: "vos makhstu", pt: "como vai você" },
-    { yi: "zeyer gut", pt: "muito bem" },
+    { yi: "mazltov", pt: "parabéns" },
     { yi: "a bisl", pt: "um pouco" },
     { yi: "a sakh", pt: "muito" },
     { yi: "oykh", pt: "também" },
@@ -624,8 +552,6 @@ const FALL_BANK = {
     { yi: "on", pt: "sem" },
     { yi: "fun", pt: "de" },
     { yi: "tsu", pt: "para" },
-    { yi: "nokh dem", pt: "depois disso" },
-    { yi: "far dem", pt: "antes disso" },
     { yi: "unter", pt: "embaixo de" },
     { yi: "iber", pt: "acima de" },
     { yi: "tsvishn", pt: "entre" },
