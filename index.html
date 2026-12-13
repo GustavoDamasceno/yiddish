@@ -95,8 +95,32 @@
           <h2 class="section-title" id="poets-title"><!-- JS --></h2>
           <p class="section-subtitle" id="poets-subtitle"><!-- JS --></p>
         </header>
-        <div class="cards-grid cards-grid--poets" id="poets-grid">
-          <!-- cards preenchidos via JS -->
+        <div class="poets-carousel" data-poets-carousel>
+          <button
+            type="button"
+            class="poets-carousel__btn poets-carousel__btn--prev"
+            data-carousel-prev
+            aria-label="Ver escritores anteriores"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="poets-carousel__viewport" data-carousel-viewport>
+            <div class="cards-grid cards-grid--poets poets-carousel__track" id="poets-grid">
+              <!-- cards preenchidos via JS -->
+            </div>
+          </div>
+          <button
+            type="button"
+            class="poets-carousel__btn poets-carousel__btn--next"
+            data-carousel-next
+            aria-label="Ver próximos escritores"
+          >
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
         </div>
         <div class="section-actions">
           <a href="pages/poetas.html" class="btn btn-secondary" id="poets-view-all"><!-- JS --></a>

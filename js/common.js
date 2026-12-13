@@ -118,27 +118,56 @@ function escapeHTML(text) {
     .replace(/"/g, "&quot;");
 }
 
+function formatInlineMarkup(text) {
+  let formatted = escapeHTML(text);
+
+  formatted = formatted.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  formatted = formatted.replace(/(^|[^*])\*([^*]+?)\*(?!\*)/g, "$1<em>$2</em>");
+  formatted = formatted.replace(
+    /(https?:\/\/[^\s<]+)/g,
+    '<a href="$1" target="_blank" rel="noopener noreferrer">$1</a>'
+  );
+
+  return formatted;
+}
+
+function formatCitationLinks(numbers) {
+  return numbers
+    .map((num, index) => {
+      const link = `<a href="#ref-${num}">${num}</a>`;
+      return index > 0 ? `,${link}` : link;
+    })
+    .join("");
+}
+
 function formatInlineFootnotes(text) {
-  const escaped = escapeHTML(text);
+  let formatted = formatInlineMarkup(text);
 
-  return escaped.replace(/(\[\^\d+\])+/g, (match) => {
+  formatted = formatted.replace(/(\[\^\d+\])+/g, (match) => {
     const numbers = [...match.matchAll(/\[\^(\d+)\]/g)].map((m) => m[1]);
-    const inner = numbers
-      .map((num, index) => {
-        const link = `<a href="#ref-${num}">${num}</a>`;
-        return index > 0 ? `,${link}` : link;
-      })
-      .join("");
-
-    return `<sup class="article-footnote">${inner}</sup>`;
+    return `<sup class="article-footnote">${formatCitationLinks(numbers)}</sup>`;
   });
+
+  formatted = formatted.replace(/\[(\d+(?:\s*,\s*\d+)*)\]/g, (_match, group) => {
+    const numbers = group.split(/\s*,\s*/);
+    return `<sup class="article-footnote">${formatCitationLinks(numbers)}</sup>`;
+  });
+
+  return formatted;
 }
 
 function formatFootnoteReference(line) {
   const match = line.match(/^\[\^(\d+)\]:\s*(.+)$/);
-  if (!match) return escapeHTML(line);
+  if (!match) return formatInlineMarkup(line);
 
-  return `<sup class="article-footnote" id="ref-${match[1]}">${match[1]}</sup> ${escapeHTML(match[2])}`;
+  return `<sup class="article-footnote" id="ref-${match[1]}">${match[1]}</sup> ${formatInlineMarkup(match[2])}`;
+}
+
+function formatNumberedReference(line) {
+  const match = line.match(/^\[(\d+)\]\s*(.+)$/);
+  if (!match) return formatInlineFootnotes(line);
+
+  return `<sup class="article-footnote" id="ref-${match[1]}">${match[1]}</sup> ${formatInlineMarkup(match[2])}`;
 }
 
 function isWorkListItem(line) {
@@ -174,10 +203,180 @@ function isSectionHeading(line) {
   return true;
 }
 
+function extractChronologyYear(dateLabel) {
+  const match = String(dateLabel).match(/(\d{4})/);
+  return match ? match[1] : "";
+}
+
+function buildChronologyHTML(entries) {
+  if (!entries.length) return "";
+
+  const years = entries.map((entry) => extractChronologyYear(entry.date)).filter(Boolean);
+  const startYear = years[0] || "";
+  const endYear = years[years.length - 1] || "";
+
+  const chips = entries
+    .map((entry, index) => {
+      const label = extractChronologyYear(entry.date) || entry.date;
+      return `<button
+        type="button"
+        class="article-chronology__chip${index === 0 ? " is-active" : ""}"
+        data-chrono-jump="${index}"
+        aria-pressed="${index === 0 ? "true" : "false"}"
+        aria-label="${escapeHTML(entry.date)}"
+      >${escapeHTML(label)}</button>`;
+    })
+    .join("");
+
+  const timelineItems = entries
+    .map(
+      (entry, index) => `
+      <li class="article-timeline__item${index === 0 ? " is-active" : ""}" data-chrono-item="${index}">
+        <button type="button" class="article-timeline__trigger" data-chrono-select="${index}">
+          <span class="article-timeline__date">${escapeHTML(entry.date)}</span>
+          <span class="article-timeline__event">${formatInlineFootnotes(entry.event)}</span>
+        </button>
+      </li>`
+    )
+    .join("");
+
+  return `
+    <div class="article-chronology" data-chronology>
+      <div class="article-chronology__header">
+        <div class="article-chronology__span" aria-hidden="true">
+          <span>${escapeHTML(startYear || entries[0].date)}</span>
+          <span class="article-chronology__span-line"></span>
+          <span>${escapeHTML(endYear || entries[entries.length - 1].date)}</span>
+        </div>
+        <div class="article-chronology__controls">
+          <button type="button" class="article-chronology__nav-btn" data-chrono-prev aria-label="Marco anterior">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <p class="article-chronology__status" data-chrono-status>1 / ${entries.length}</p>
+          <button type="button" class="article-chronology__nav-btn" data-chrono-next aria-label="Próximo marco">
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="article-chronology__rail" role="group" aria-label="Marcos da cronologia">
+        ${chips}
+      </div>
+      <div class="article-chronology__stage">
+        <p class="article-chronology__stage-date" data-chrono-stage-date>${escapeHTML(entries[0].date)}</p>
+        <p class="article-chronology__stage-event" data-chrono-stage-event>${formatInlineFootnotes(entries[0].event)}</p>
+      </div>
+      <div class="article-timeline-wrap">
+        <div class="article-timeline__track" aria-hidden="true">
+          <div class="article-timeline__track-fill" data-chrono-fill></div>
+        </div>
+        <ol class="article-timeline">${timelineItems}</ol>
+      </div>
+    </div>`;
+}
+
+function initInteractiveChronology(root = document) {
+  const chronologies = root.querySelectorAll("[data-chronology]");
+  chronologies.forEach((chrono) => {
+    if (chrono.dataset.chronoReady === "true") return;
+    chrono.dataset.chronoReady = "true";
+
+    const items = [...chrono.querySelectorAll("[data-chrono-item]")];
+    const chips = [...chrono.querySelectorAll("[data-chrono-jump]")];
+    const rail = chrono.querySelector(".article-chronology__rail");
+    const prevBtn = chrono.querySelector("[data-chrono-prev]");
+    const nextBtn = chrono.querySelector("[data-chrono-next]");
+    const status = chrono.querySelector("[data-chrono-status]");
+    const fill = chrono.querySelector("[data-chrono-fill]");
+    const stageDate = chrono.querySelector("[data-chrono-stage-date]");
+    const stageEvent = chrono.querySelector("[data-chrono-stage-event]");
+    if (!items.length) return;
+
+    let activeIndex = 0;
+
+    function scrollChipInRail(chip) {
+      if (!rail || !chip) return;
+      const railRect = rail.getBoundingClientRect();
+      const chipRect = chip.getBoundingClientRect();
+      const delta =
+        chipRect.left - railRect.left - (railRect.width - chipRect.width) / 2;
+      rail.scrollBy({ left: delta, behavior: "smooth" });
+    }
+
+    function setActive(index, { scrollRail = true } = {}) {
+      activeIndex = Math.max(0, Math.min(items.length - 1, index));
+      const activeItem = items[activeIndex];
+      const activeTrigger = activeItem.querySelector(".article-timeline__trigger");
+
+      items.forEach((item, i) => {
+        item.classList.toggle("is-active", i === activeIndex);
+      });
+      chips.forEach((chip, i) => {
+        const isActive = i === activeIndex;
+        chip.classList.toggle("is-active", isActive);
+        chip.setAttribute("aria-pressed", String(isActive));
+      });
+
+      if (status) status.textContent = `${activeIndex + 1} / ${items.length}`;
+      if (fill) fill.style.height = `${(activeIndex / Math.max(items.length - 1, 1)) * 100}%`;
+      if (stageDate) {
+        stageDate.textContent = activeTrigger.querySelector(".article-timeline__date")?.textContent || "";
+      }
+      if (stageEvent) {
+        stageEvent.innerHTML = activeTrigger.querySelector(".article-timeline__event")?.innerHTML || "";
+      }
+      if (prevBtn) prevBtn.disabled = activeIndex === 0;
+      if (nextBtn) nextBtn.disabled = activeIndex === items.length - 1;
+
+      if (scrollRail) {
+        scrollChipInRail(chips[activeIndex]);
+      }
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        setActive(Number(chip.dataset.chronoJump));
+      });
+    });
+
+    chrono.querySelectorAll("[data-chrono-select]").forEach((button) => {
+      button.addEventListener("click", () => {
+        setActive(Number(button.dataset.chronoSelect));
+      });
+    });
+
+    prevBtn?.addEventListener("click", () => setActive(activeIndex - 1));
+    nextBtn?.addEventListener("click", () => setActive(activeIndex + 1));
+
+    chrono.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "ArrowDown") {
+        event.preventDefault();
+        setActive(activeIndex + 1);
+      }
+      if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
+        event.preventDefault();
+        setActive(activeIndex - 1);
+      }
+    });
+
+    setActive(0, { scrollRail: false });
+  });
+}
+
+function parseChronologyEntry(line) {
+  const match = line.match(/^(.+?)\s+[|—–]\s+(.+)$/);
+  if (!match) return null;
+  return { date: match[1].trim(), event: match[2].trim() };
+}
+
 function formatBiographyAsArticle(text) {
   const lines = text.split("\n");
   let html = "";
   let worksListOpen = false;
+  let chronologyEntries = null;
 
   function closeWorksList() {
     if (worksListOpen) {
@@ -186,10 +385,35 @@ function formatBiographyAsArticle(text) {
     }
   }
 
+  function flushChronology() {
+    if (!chronologyEntries) return;
+    html += buildChronologyHTML(chronologyEntries);
+    chronologyEntries = null;
+  }
+
   lines.forEach((line, index) => {
     const trimmed = line.trim();
 
-    if (!trimmed) {
+    if (trimmed === ":::chronology") {
+      closeWorksList();
+      flushChronology();
+      chronologyEntries = [];
+      return;
+    }
+
+    if (chronologyEntries && trimmed === ":::") {
+      flushChronology();
+      return;
+    }
+
+    if (chronologyEntries) {
+      if (!trimmed) return;
+      const entry = parseChronologyEntry(trimmed);
+      if (entry) chronologyEntries.push(entry);
+      return;
+    }
+
+    if (!trimmed || trimmed === "---") {
       closeWorksList();
       return;
     }
@@ -197,6 +421,19 @@ function formatBiographyAsArticle(text) {
     if (index === 0 && trimmed.startsWith("Por ")) {
       closeWorksList();
       html += `<p class="article-byline">${escapeHTML(trimmed)}</p>`;
+      return;
+    }
+
+    const markdownHeading = trimmed.match(/^(#{1,3})\s+(.+)$/);
+    if (markdownHeading) {
+      closeWorksList();
+      const level = markdownHeading[1].length;
+      const title = markdownHeading[2];
+      if (level >= 3) {
+        html += `<h3 class="article-subheading">${escapeHTML(title)}</h3>`;
+      } else {
+        html += `<h2 class="article-heading">${escapeHTML(title)}</h2>`;
+      }
       return;
     }
 
@@ -227,6 +464,11 @@ function formatBiographyAsArticle(text) {
       return;
     }
 
+    if (/^\[\d+\]\s/.test(trimmed)) {
+      html += `<p class="article-ref">${formatNumberedReference(trimmed)}</p>`;
+      return;
+    }
+
     if (isBibliographyLine(trimmed)) {
       html += `<p class="article-bib">${escapeHTML(trimmed)}</p>`;
       return;
@@ -236,6 +478,7 @@ function formatBiographyAsArticle(text) {
   });
 
   closeWorksList();
+  flushChronology();
   return `<div class="article-content">${html}</div>`;
 }
 
@@ -314,7 +557,7 @@ function buildPoetProfileHTML(poet) {
   return `
     <header class="profile-header">
       <div class="profile-photo">
-        <img src="${resolvePath(poet.image)}" alt="Retrato de ${poet.name}" class="profile-photo__img">
+        <img src="${resolvePath(poet.image)}" alt="Retrato de ${poet.name}" class="profile-photo__img"${poet.imagePosition ? ` style="object-position: ${poet.imagePosition}"` : ""}>
         <div class="profile-photo__placeholder" hidden>${initials}</div>
       </div>
       <div class="profile-intro">
@@ -354,7 +597,7 @@ function getFeaturedPoets() {
   return poets.filter((poet) => poet.featured);
 }
 
-function createPoetImageElement(imageSrc, alt, initials) {
+function createPoetImageElement(imageSrc, alt, initials, imagePosition) {
   const wrap = document.createElement("div");
 
   const img = document.createElement("img");
@@ -362,6 +605,9 @@ function createPoetImageElement(imageSrc, alt, initials) {
   img.src = imageSrc;
   img.alt = alt;
   img.loading = "lazy";
+  if (imagePosition) {
+    img.style.objectPosition = imagePosition;
+  }
 
   const placeholder = document.createElement("div");
   placeholder.className = "poet-card__placeholder";
@@ -387,7 +633,12 @@ function createPoetCardElement(poet) {
   const imageWrap = document.createElement("div");
   imageWrap.className = "poet-card__image-wrap";
   imageWrap.appendChild(
-    createPoetImageElement(resolvePath(poet.image), `Retrato de ${poet.name}`, initials)
+    createPoetImageElement(
+      resolvePath(poet.image),
+      `Retrato de ${poet.name}`,
+      initials,
+      poet.imagePosition
+    )
   );
 
   const body = document.createElement("div");

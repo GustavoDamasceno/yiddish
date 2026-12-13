@@ -30,6 +30,8 @@ function renderPoetProfile() {
   document.title = `${poet.name} · ${siteContent.name}`;
   container.innerHTML = buildPoetProfileHTML(poet);
   setupProfilePhotoFallback(container);
+  initInteractiveChronology(container);
+  window.scrollTo(0, 0);
 }
 
 function initProfilePage() {

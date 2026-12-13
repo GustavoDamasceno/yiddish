@@ -49,8 +49,75 @@ function renderCategories() {
   });
 }
 
+const HOME_FEATURED_POETS_LIMIT = 4;
+
 function renderFeaturedPoets() {
-  renderPoetCards(document.getElementById("poets-grid"), getFeaturedPoets());
+  const featured = getFeaturedPoets().slice(0, HOME_FEATURED_POETS_LIMIT);
+  renderPoetCards(document.getElementById("poets-grid"), featured);
+  initPoetsCarousel();
+}
+
+function initPoetsCarousel() {
+  const root = document.querySelector("[data-poets-carousel]");
+  const viewport = root?.querySelector("[data-carousel-viewport]");
+  const prevBtn = root?.querySelector("[data-carousel-prev]");
+  const nextBtn = root?.querySelector("[data-carousel-next]");
+  if (!root || !viewport || !prevBtn || !nextBtn) return;
+
+  let scrollIdleTimer = 0;
+
+  function getScrollStep() {
+    const firstCard = viewport.querySelector(".poet-card");
+    if (!firstCard) return viewport.clientWidth;
+    const styles = window.getComputedStyle(viewport.querySelector(".poets-carousel__track") || viewport);
+    const gap = Number.parseFloat(styles.columnGap || styles.gap || "0") || 0;
+    return firstCard.getBoundingClientRect().width + gap;
+  }
+
+  function updateButtons() {
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const atStart = viewport.scrollLeft <= 12;
+    const atEnd = viewport.scrollLeft >= maxScroll - 12;
+    const canScroll = maxScroll > 12;
+
+    root.classList.toggle("is-scrollable", canScroll);
+    root.classList.toggle("is-at-start", atStart || !canScroll);
+    root.classList.toggle("is-at-end", atEnd || !canScroll);
+    prevBtn.disabled = !canScroll || atStart;
+    nextBtn.disabled = !canScroll || atEnd;
+    prevBtn.setAttribute("aria-hidden", String(!canScroll));
+    nextBtn.setAttribute("aria-hidden", String(!canScroll));
+  }
+
+  function markScrolling() {
+    root.classList.add("is-scrolling");
+    window.clearTimeout(scrollIdleTimer);
+    scrollIdleTimer = window.setTimeout(() => {
+      root.classList.remove("is-scrolling");
+      updateButtons();
+    }, 140);
+  }
+
+  function scrollByDir(direction) {
+    markScrolling();
+    viewport.scrollBy({ left: direction * getScrollStep(), behavior: "smooth" });
+  }
+
+  prevBtn.addEventListener("click", () => scrollByDir(-1));
+  nextBtn.addEventListener("click", () => scrollByDir(1));
+  viewport.addEventListener(
+    "scroll",
+    () => {
+      markScrolling();
+      updateButtons();
+    },
+    { passive: true }
+  );
+  window.addEventListener("resize", updateButtons);
+
+  viewport.scrollLeft = 0;
+  updateButtons();
+  requestAnimationFrame(updateButtons);
 }
 
 function renderBrazil() {
