@@ -2763,6 +2763,92 @@ html[data-theme="dark"] {
   font-family: "David Libre", "Times New Roman", "Noto Sans Hebrew", serif;
 }
 
+/* ---- Atmosfera de página (filmes etc.) ---- */
+
+.page-atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.page-atmosphere__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.62;
+  filter: saturate(0.7) contrast(0.95) brightness(1.05);
+  transform: scale(1.03);
+}
+
+.page-atmosphere__image--films {
+  object-position: center 22%;
+  filter: sepia(0.22) saturate(0.7) contrast(0.98) brightness(1.02);
+}
+
+.page-atmosphere__veil {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(248, 249, 251, 0.58) 0%,
+      rgba(248, 249, 251, 0.66) 35%,
+      rgba(248, 249, 251, 0.88) 78%,
+      var(--color-bg) 100%
+    ),
+    radial-gradient(ellipse 80% 45% at 50% 8%, rgba(46, 74, 111, 0.08), transparent 55%);
+}
+
+[data-theme="dark"] .page-atmosphere__image {
+  opacity: 0.62;
+  filter: saturate(0.6) contrast(0.95) brightness(0.88);
+}
+
+[data-theme="dark"] .page-atmosphere__image--films {
+  filter: sepia(0.16) saturate(0.6) contrast(0.98) brightness(0.84);
+}
+
+[data-theme="dark"] .page-atmosphere__veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(18, 22, 31, 0.58) 0%,
+      rgba(18, 22, 31, 0.66) 35%,
+      rgba(18, 22, 31, 0.88) 78%,
+      var(--color-bg) 100%
+    ),
+    radial-gradient(ellipse 80% 45% at 50% 8%, rgba(91, 127, 166, 0.12), transparent 55%);
+}
+
+.films-main {
+  position: relative;
+  isolation: isolate;
+  min-height: 70vh;
+}
+
+.films-main .page-atmosphere {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: auto;
+  height: 72vh;
+  max-height: 640px;
+}
+
+.films-main__content {
+  position: relative;
+  z-index: 1;
+}
+
+.films-main .poet-card,
+.films-main .poets-search__input {
+  background: color-mix(in srgb, var(--color-card) 94%, transparent);
+  backdrop-filter: blur(8px);
+}
+
 /* ---- Lista de poetas ---- */
 
 .poets-list-main {
