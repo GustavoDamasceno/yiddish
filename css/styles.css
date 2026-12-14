@@ -2787,6 +2787,11 @@ html[data-theme="dark"] {
   filter: sepia(0.22) saturate(0.7) contrast(0.98) brightness(1.02);
 }
 
+.page-atmosphere__image--music {
+  object-position: center 12%;
+  filter: sepia(0.18) saturate(0.65) contrast(0.98) brightness(1.04);
+}
+
 .page-atmosphere__veil {
   position: absolute;
   inset: 0;
@@ -2810,6 +2815,10 @@ html[data-theme="dark"] {
   filter: sepia(0.16) saturate(0.6) contrast(0.98) brightness(0.84);
 }
 
+[data-theme="dark"] .page-atmosphere__image--music {
+  filter: sepia(0.14) saturate(0.55) contrast(0.98) brightness(0.86);
+}
+
 [data-theme="dark"] .page-atmosphere__veil {
   background:
     linear-gradient(
@@ -2822,13 +2831,15 @@ html[data-theme="dark"] {
     radial-gradient(ellipse 80% 45% at 50% 8%, rgba(91, 127, 166, 0.12), transparent 55%);
 }
 
-.films-main {
+.films-main,
+.songs-main {
   position: relative;
   isolation: isolate;
   min-height: 70vh;
 }
 
-.films-main .page-atmosphere {
+.films-main .page-atmosphere,
+.songs-main .page-atmosphere {
   position: absolute;
   top: 0;
   left: 0;
@@ -2838,13 +2849,16 @@ html[data-theme="dark"] {
   max-height: 640px;
 }
 
-.films-main__content {
+.films-main__content,
+.songs-main__content {
   position: relative;
   z-index: 1;
 }
 
 .films-main .poet-card,
-.films-main .poets-search__input {
+.films-main .poets-search__input,
+.songs-main .song-card,
+.songs-main .poets-search__input {
   background: color-mix(in srgb, var(--color-card) 94%, transparent);
   backdrop-filter: blur(8px);
 }
