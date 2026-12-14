@@ -104,7 +104,7 @@ const siteContent = {
 
   // Página da parashat hashavua em Yiddish (Sefaria / Yehoyesh)
   parshePage: {
-    title: "parshe hashavue",
+    title: "Di parashas hashavua",
     subtitle: "A parashat hashavua em Yiddish, pela tradução de Yehoyesh na Sefaria.",
     backLabel: "← Voltar à cultura",
     loading: "Carregando a parashá da semana…",
@@ -951,10 +951,10 @@ const cultureTopics = [
     description: "Cinema em Yiddish ou sobre o mundo ashkenazim: títulos, notas e recomendações.",
     href: "pages/filmes.html",
   },
-  // parshe hashavue = parashat hashavua em Yiddish (romanização YIVO)
+  // Di parashas hashavua = parashat hashavua em Yiddish
   {
     id: "parshe-hashavue",
-    title: "parshe hashavue",
+    title: "Di parashas hashavua",
     description: "A parashat hashavua em Yiddish: para ler e estudar.",
     href: "pages/parshe-hashavue.html",
   },

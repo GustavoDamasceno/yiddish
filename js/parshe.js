@@ -1,5 +1,5 @@
 /* ============================================================
-   Yidish Velt Brasil · parshe hashavue (Sefaria / Yehoyesh)
+   Yidish Velt Brasil · Di parashas hashavua (Sefaria / Yehoyesh)
    Calendars API + Texts API (vhe = Yehoyesh Yiddish)
    ============================================================ */
 
