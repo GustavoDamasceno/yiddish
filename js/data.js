@@ -523,11 +523,11 @@ Likht Fun Dornboym (1965)`,
     biography: `Por Gustavo Damasceno
 ## Uma introdução pessoal
 
-Não lembro de ter chegado a Anna Margolin por uma resposta pronta. Foi mais uma curiosidade que me puxou para outra: quem era aquela mulher que escrevia em iídiche e, ao mesmo tempo, parecia escapar das expectativas que eu imaginava que acompanhariam uma escritora judia de seu tempo? Comecei a pesquisar sua vida e sua obra e, quanto mais descobria, mais me interessava. Não apenas pelos poemas, mas pelas perguntas que eles deixavam comigo.
+Não lembro de ter chegado a Anna Margolin por uma resposta pronta. Foi mais uma curiosidade que me puxou para outra: quem era aquela mulher que escrevia em Yiddish e, ao mesmo tempo, parecia escapar das expectativas que eu imaginava que acompanhariam uma escritora judia de seu tempo? Comecei a pesquisar sua vida e sua obra e, quanto mais descobria, mais me interessava. Não apenas pelos poemas, mas pelas perguntas que eles deixavam comigo.
 
 A que mais ficou foi esta: **como uma mulher pode construir uma identidade própria quando a língua, a religião, a cultura e o meio literário já oferecem modelos prontos de quem ela deveria ser?**
 
-Há algo nessa tensão que me toca. Margolin escreve em iídiche, mas conversa com repertórios europeus e clássicos. Em alguns poemas, experimenta uma voz que não corresponde simplesmente à identidade da autora. Sua escrita judaica não cabe numa representação previsível da experiência judaica, e sua presença literária parece combinar reconhecimento e certo apagamento. Essas características não são, por si só, uma resposta sobre quem ela era; são justamente parte do que torna sua obra tão instigante e aberto o campo de interpretação. Estudos sobre o ciclo “Mari” e sobre o poema “Ikh bin geven amol a yingling” exploram, por caminhos diferentes, essas questões de persona, gênero e construção do eu [4, 7, 8].
+Há algo nessa tensão que me toca. Margolin escreve em Yiddish, mas conversa com repertórios europeus e clássicos. Em alguns poemas, experimenta uma voz que não corresponde simplesmente à identidade da autora. Sua escrita judaica não cabe numa representação previsível da experiência judaica, e sua presença literária parece combinar reconhecimento e certo apagamento. Essas características não são, por si só, uma resposta sobre quem ela era; são justamente parte do que torna sua obra tão instigante e aberto o campo de interpretação. Estudos sobre o ciclo “Mari” e sobre o poema “Ikh bin geven amol a yingling” exploram, por caminhos diferentes, essas questões de persona, gênero e construção do eu [4, 7, 8].
 
 O que me fez gostar tanto de Margolin foi essa sensação de que ela não precisa resolver todas as contradições para escrever a partir delas. Não quero encaixá-la numa definição fechada, nem afirmar que conheço suas intenções. Prefiro acompanhar suas ambiguidades e pensar, a partir delas, sobre a possibilidade de pertencer a uma língua, a uma tradição e a uma cultura sem deixar que nenhuma delas determine por inteiro quem se pode ser.
 
@@ -541,39 +541,39 @@ Este levantamento reúne informações biográficas e bibliográficas encontrada
 
 ## Resumo executivo
 
-Anna Margolin foi o pseudônimo literário de Rosa/Roze Lebensboym (também grafado Lebensboym ou Lebensbaum em fontes). Nascida em Brisk/Brest, no então Império Russo, tornou-se uma voz singular da poesia iídiche moderna em Nova York. Publicou apenas um livro de poemas em vida, *Lider* (1929), mas seus cerca de oitenta poemas consolidaram uma reputação duradoura. Sua escrita articula desejo, alienação, ansiedade, identidade, gênero, memória judaica e busca espiritual, com imagens modernistas e referências culturais transnacionais.
+Anna Margolin foi o pseudônimo literário de Rosa/Roze Lebensboym (também grafado Lebensboym ou Lebensbaum em fontes). Nascida em Brisk/Brest, no então Império Russo, tornou-se uma voz singular da poesia Yiddish moderna em Nova York. Publicou apenas um livro de poemas em vida, *Lider* (1929), mas seus cerca de oitenta poemas consolidaram uma reputação duradoura. Sua escrita articula desejo, alienação, ansiedade, identidade, gênero, memória judaica e busca espiritual, com imagens modernistas e referências culturais transnacionais.
 
 ## 1. Vida e trajetória
 
 ### Origens, educação e família
 
-Margolin nasceu em 21 de janeiro de 1887 em Brisk (Brest, hoje Belarus), numa família judaica atravessada pelas tensões entre tradição, Haskalá (Iluminismo judaico), secularização e modernidade. A introdução biográfica de Shirley Kumove descreve o pai, Menakhem, como comerciante instruído e ligado à Haskalá e ao sionismo; a mãe, Dvoyre Leye, aparece como mais tradicional. Rosa era filha única, precoce e estudiosa. Frequentou um gymnasium em Odessa — educação secundária relativamente incomum para meninas judias daquele contexto — e recebeu também instrução judaica e em línguas europeias em casa.
+Margolin nasceu em 21 de janeiro de 1887 em Brisk (Brest, hoje Belarus), numa família judaica atravessada pelas tensões entre tradição, Haskalá (Iluminismo judaico), secularização e modernidade. A introdução biográfica de Shirley Kumove descreve o pai, Menakhem, como comerciante instruído e ligado à Haskalá e ao sionismo; a mãe, Dvoyre Leye, aparece como mais tradicional. Rosa era filha única, precoce e estudiosa. Frequentou um gymnasium em Odessa (educação secundária relativamente incomum para meninas judias daquele contexto) e recebeu também instrução judaica e em línguas europeias em casa.
 
 ### A migração e o circuito intelectual
 
-Em 1906, aos dezenove anos (algumas narrativas arredondam para dezoito), fez sua primeira viagem aos Estados Unidos. Em Nova York, aproximou-se do círculo de intelectuais em torno do filósofo e publicista Chaim Zhitlowsky, para quem trabalhou como secretária. Em vez de seguir uma trajetória acadêmica formal, mergulhou na vida boêmia e intelectual do Lower East Side e começou a colaborar com a imprensa iídiche.
+Em 1906, aos dezenove anos (algumas narrativas arredondam para dezoito), fez sua primeira viagem aos Estados Unidos. Em Nova York, aproximou-se do círculo de intelectuais em torno do filósofo e publicista Chaim Zhitlowsky, para quem trabalhou como secretária. Em vez de seguir uma trajetória acadêmica formal, mergulhou na vida boêmia e intelectual do Lower East Side e começou a colaborar com a imprensa Yiddish.
 
 Entre 1910 e 1911 viveu ou circulou por Londres, Paris e Varsóvia; fontes biográficas também mencionam Odessa e a Palestina em sua trajetória. Essa mobilidade conectou a escritora aos centros judaicos e às correntes culturais europeias e norte-americanas. As fontes divergem um pouco na data de sua instalação definitiva em Nova York: algumas indicam 1913, outras 1914, frequentemente associada ao retorno após a passagem pela Palestina. O mais seguro é dizer que se estabeleceu no período 1913–14.
 
 ### Casamentos, maternidade e relações
 
-Margolin casou-se com o escritor Moyshe Stavski (grafias variantes: Stanski/Stanvski) e acompanhou-o à Palestina. O casamento terminou; ela teve um filho, que, segundo a introdução de Joseph Kary e outras sínteses, foi criado pelo pai na Palestina e não falava iídiche. Depois de retornar a Nova York, casou-se em 1919 com o poeta Reuven/Ruvn Ayzland (também grafado Iceland em algumas enciclopédias). Ayzland foi companheiro de longa duração e deixou memórias importantes sobre ela. As fontes descrevem uma vida afetiva intensa e não convencional, mas convém evitar transformar relatos biográficos parciais em diagnóstico ou fofoca.
+Margolin casou-se com o escritor Moyshe Stavski (grafias variantes: Stanski/Stanvski) e acompanhou-o à Palestina. O casamento terminou; ela teve um filho, que, segundo a introdução de Joseph Kary e outras sínteses, foi criado pelo pai na Palestina e não falava Yiddish. Depois de retornar a Nova York, casou-se em 1919 com o poeta Reuven/Ruvn Ayzland (também grafado Iceland em algumas enciclopédias). Ayzland foi companheiro de longa duração e deixou memórias importantes sobre ela. As fontes descrevem uma vida afetiva intensa e não convencional, mas convém evitar transformar relatos biográficos parciais em diagnóstico ou fofoca.
 
 ### Trabalho jornalístico
 
-A atividade profissional de Margolin não se limitou à poesia. Trabalhou como jornalista, editora, colunista, crítica e tradutora em diferentes periódicos iídiches. Sua trajetória incluiu Fraye Arbeter Shtime (Free Voice of Labor), Forverts e Der Tog. No Der Tog, escreveu a coluna semanal In der Froyen-Velt (“No mundo das mulheres”), assinando também textos com o pseudônimo Clara Levin. Para a imprensa anarquista, publicou ficção sob o nome Khave/Khave Gros. O YIVO destaca que sua escrita jornalística negociava e questionava os limites impostos às mulheres no espaço público e na imprensa.
+A atividade profissional de Margolin não se limitou à poesia. Trabalhou como jornalista, editora, colunista, crítica e tradutora em diferentes periódicos Yiddish. Sua trajetória incluiu Fraye Arbeter Shtime (Free Voice of Labor), Forverts e Der Tog. No Der Tog, escreveu a coluna semanal In der Froyen-Velt (“No mundo das mulheres”), assinando também textos com o pseudônimo Clara Levin. Para a imprensa anarquista, publicou ficção sob o nome Khave/Khave Gros. O YIVO destaca que sua escrita jornalística negociava e questionava os limites impostos às mulheres no espaço público e na imprensa.
 
 ## 2. Obra e lugar literário
 
 ### A poeta e o pseudônimo
 
-Margolin começou a publicar poemas sob o nome Anna Margolin por volta de 1920–21. O pseudônimo tornou-se uma persona literária distinta: Rosa Lebensboym/ Lebensbaum, jornalista e mulher concreta, e “Anna Margolin”, voz poética, não devem ser simplesmente fundidas. A assinatura permitiu-lhe construir uma posição artística própria no campo literário iídiche, em que mulheres escritoras enfrentavam expectativas e enquadramentos de gênero.
+Margolin começou a publicar poemas sob o nome Anna Margolin por volta de 1920–21. O pseudônimo tornou-se uma persona literária distinta: Rosa Lebensboym/ Lebensbaum, jornalista e mulher concreta, e “Anna Margolin”, voz poética, não devem ser simplesmente fundidas. A assinatura permitiu-lhe construir uma posição artística própria no campo literário Yiddish, em que mulheres escritoras enfrentavam expectativas e enquadramentos de gênero.
 
 ### Lider (1929)
 
 Seu único volume de poesia publicado em vida foi Lider (“Poemas”), lançado em Nova York em 1929, com aproximadamente 80 poemas. A obra está organizada em seis partes, conforme a introdução de Shirley Kumove: Roots; I Your Calm and I Your Sword; Sealed Lips; Sun, Asphalt, Roads; Mary; e Images. Uma edição crítica/traduzida posterior inclui poemas publicados depois do livro, reunidos como suplemento.
 
-A recepção foi calorosa entre importantes críticos e escritores iídiches; Chaim Nachman Bialik e Moishe Nadir são citados entre os que a elogiaram. Em Varsóvia, houve reuniões e leituras dedicadas ao livro. Apesar disso, a coleção não alcançou o público amplo que Margolin desejava. A recepção contemporânea combinou admiração e críticas, em parte porque sua poesia não se encaixava facilmente em categorias estéticas ou políticas.
+A recepção foi calorosa entre importantes críticos e escritores Yiddish; Chaim Nachman Bialik e Moishe Nadir são citados entre os que a elogiaram. Em Varsóvia, houve reuniões e leituras dedicadas ao livro. Apesar disso, a coleção não alcançou o público amplo que Margolin desejava. A recepção contemporânea combinou admiração e críticas, em parte porque sua poesia não se encaixava facilmente em categorias estéticas ou políticas.
 
 ### Modernismo sem filiação exclusiva
 
@@ -581,7 +581,7 @@ Margolin é frequentemente aproximada de Di Yunge (“A Juventude”) e dos Inzi
 
 ### Influências e repertório
 
-A introdução de Kumove menciona seu interesse por Federico García Lorca (chegou a estudar espanhol), Baudelaire, Verlaine, Rimbaud, Else Lasker-Schüler, Rainer Maria Rilke, Itsik Manger e Avrom Sutzkever. Essa constelação ajuda a compreender sua poesia como uma obra em iídiche que conversa com modernismos transnacionais, não como literatura confinada a uma identidade cultural única.
+A introdução de Kumove menciona seu interesse por Federico García Lorca (chegou a estudar espanhol), Baudelaire, Verlaine, Rimbaud, Else Lasker-Schüler, Rainer Maria Rilke, Itsik Manger e Avrom Sutzkever. Essa constelação ajuda a compreender sua poesia como uma obra em Yiddish que conversa com modernismos transnacionais, não como literatura confinada a uma identidade cultural única.
 
 ### Temas recorrentes
 
@@ -593,7 +593,7 @@ O último poema conhecido foi publicado em 1932. Depois da publicação de Lider
 
 ## 3. Poemas e ciclos que merecem leitura
 
-### “Ikh bin geven amol a yingling” — “I Once Was a Youth / I Was Once a Handsome Boy”
+### “Ikh bin geven amol a yingling” / “I Once Was a Youth / I Was Once a Handsome Boy”
 
 Poema de abertura de Lider, associado à seção “Roots”. A voz assume uma persona masculina e percorre referências à Grécia, Roma, ao paganismo e ao cristianismo. A troca de voz não é mero disfarce: abre a possibilidade de que o artista mobilize atributos masculinos e femininos e escape às limitações sociais impostas às mulheres. O poema também é discutido por sua apresentação complexa de identidade, memória cultural e desejo.
 
@@ -613,7 +613,7 @@ O poema é lido como exemplo de visualidade modernista e de repertório cultural
 
 Poemas disponibilizados em tradução por Joseph Kary em In geveb. “A Man” é apresentado pelo tradutor como uma meditação cósmica com humor autodepreciativo e ironia escura; a publicação também discute traços bíblicos de sintaxe e repetição na poesia de Margolin.
 
-Nota: títulos em inglês variam entre tradutores. Para trabalhos acadêmicos, cotejar título/transliteração iídiche e edição utilizada, sobretudo antes de citar versos.
+Nota: títulos em inglês variam entre tradutores. Para trabalhos acadêmicos, cotejar título/transliteração Yiddish e edição utilizada, sobretudo antes de citar versos.
 
 ## 4. Contos e prosa: o que se pode afirmar
 
@@ -627,13 +627,13 @@ Há referências institucionais a “short stories” no plural e à sua produç
 
 ### Outras obras e atividade editorial
 
-Dos Yidishe Lid in Amerike (1923) — antologia organizada por Margolin, conhecida em tradução como “The Yiddish Poem in America”. Fontes biográficas apontam que a seleção incluiu apenas uma outra mulher, Celia Dropkin, fato que pode ser lido tanto como gesto de curadoria quanto como sintoma da escassa visibilidade de mulheres na poesia iídiche publicada. A antologia não é livro de poemas autorais, mas evidencia seu papel de editora e agente literária.
+Dos Yidishe Lid in Amerike (1923), antologia organizada por Margolin, conhecida em tradução como “The Yiddish Poem in America”. Fontes biográficas apontam que a seleção incluiu apenas uma outra mulher, Celia Dropkin, fato que pode ser lido tanto como gesto de curadoria quanto como sintoma da escassa visibilidade de mulheres na poesia Yiddish publicada. A antologia não é livro de poemas autorais, mas evidencia seu papel de editora e agente literária.
 
 ## 5. Insights interpretativos e fatos menos óbvios
 
-1) A persona masculina de abertura é um gesto estético e político. O poema “I Once Was a Youth” reivindica repertórios históricos e posições de sujeito que a cultura restringia às mulheres. A leitura de Kumove aproxima esse movimento da ideia de que o artista contém dimensões masculinas e femininas — não como diagnóstico da autora, mas como estratégia poética e crítica de gênero.
+1) A persona masculina de abertura é um gesto estético e político. O poema “I Once Was a Youth” reivindica repertórios históricos e posições de sujeito que a cultura restringia às mulheres. A leitura de Kumove aproxima esse movimento da ideia de que o artista contém dimensões masculinas e femininas, não como diagnóstico da autora, mas como estratégia poética e crítica de gênero.
 
-2) O iídiche não a confinou a uma “literatura étnica”. Ela usa a língua de uma cultura minoritária para dialogar com Botticelli, Lorca, Rilke, simbolistas franceses e referências greco-romanas. Isso torna sua obra um exemplo de modernismo multilíngue e transnacional: a língua iídiche é plataforma de experimentação, não fronteira estética.
+2) O Yiddish não a confinou a uma “literatura étnica”. Ela usa a língua de uma cultura minoritária para dialogar com Botticelli, Lorca, Rilke, simbolistas franceses e referências greco-romanas. Isso torna sua obra um exemplo de modernismo multilíngue e transnacional: a língua Yiddish é plataforma de experimentação, não fronteira estética.
 
 3) O arquivo corrige a imagem simplificada de “poeta reclusa”. A narrativa popular tende a reduzir a vida à publicação de um livro e ao retraimento posterior. O trabalho de arquivo e a pesquisa sobre jornalismo revelam uma carreira profissional longa e multifacetada: colunista, correspondente, editora, crítica, tradutora e escritora de ficção. A vida literária pública precedeu e excedeu o livro de poemas.
 
@@ -658,7 +658,7 @@ Adolescência | Estuda em gymnasium de Odessa; recebe educação secular e judai
 1913–1914 | Retorno e estabelecimento permanente em Nova York (datas divergentes nas fontes).
 1919 | Casamento com Reuven/Ruvn Ayzland.
 c. 1920–1921 | Passa a publicar poesia sob o nome Anna Margolin.
-1923 | Edita Dos Yidishe Lid in Amerike, antologia de poesia iídiche americana.
+1923 | Edita Dos Yidishe Lid in Amerike, antologia de poesia Yiddish americana.
 1929 | Publica Lider, coleção com cerca de 80 poemas e seis seções.
 1932 | Últimos poemas publicados; depois se retrai da vida literária.
 29 jun. 1952 | Morre em Nova York; epitáfio poético inscrito em sua lápide.
@@ -704,11 +704,11 @@ Uma reportagem do *Forward* relata que Chaim Nachman Bialik, após ler poemas de
 
 ### Uma carreira pública que a imagem da reclusa apaga
 
-A pesquisa de Ayelet Brinn no YIVO mostra que Margolin atuou por décadas na imprensa iídiche, como colunista, correspondente, editora, crítica e tradutora. A coluna *In der Froyen-Velt* (“No mundo das mulheres”) e sua presença em jornais como *Forverts* e *Der Tog* evidenciam que sua trajetória pública não pode ser reduzida ao único volume de poesia nem ao retraimento posterior.
+A pesquisa de Ayelet Brinn no YIVO mostra que Margolin atuou por décadas na imprensa Yiddish, como colunista, correspondente, editora, crítica e tradutora. A coluna *In der Froyen-Velt* (“No mundo das mulheres”) e sua presença em jornais como *Forverts* e *Der Tog* evidenciam que sua trajetória pública não pode ser reduzida ao único volume de poesia nem ao retraimento posterior.
 
 ### A coleção de prosa em tradução
 
-A coletânea inglesa *During Sleepless Nights and Other Stories*, traduzida por Daniel Kennedy e publicada pela Farlag Press em 2022, contribui para recuperar a ficção de Margolin. Ela é útil como porta de entrada, embora o estudo de cada conto deva conferir publicação original, pseudônimo e título iídiche sempre que possível.
+A coletânea inglesa *During Sleepless Nights and Other Stories*, traduzida por Daniel Kennedy e publicada pela Farlag Press em 2022, contribui para recuperar a ficção de Margolin. Ela é útil como porta de entrada, embora o estudo de cada conto deva conferir publicação original, pseudônimo e título Yiddish sempre que possível.
 
 ### Pesquisa ainda em andamento
 
