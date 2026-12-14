@@ -85,23 +85,27 @@
           </p>
         </div>
 
-        <div class="parshe-nav" id="parshe-nav">
-          <p class="parshe-nav__label" id="parshe-nav-label"></p>
-          <div class="parshe-nav__rail" id="parshe-nav-rail" role="tablist"></div>
-          <div class="parshe-nav__controls">
-            <button type="button" class="parshe-nav__btn" id="parshe-prev" aria-label=""></button>
-            <button type="button" class="parshe-nav__btn" id="parshe-next" aria-label=""></button>
-          </div>
-        </div>
-
         <p class="parshe-hint" id="parshe-hint"></p>
 
-        <div
-          class="parshe-text"
-          id="parshe-text"
-          lang="yi"
-          dir="rtl"
-        ></div>
+        <div class="parshe-study" id="parshe-study">
+          <div
+            class="parshe-text"
+            id="parshe-text"
+            lang="yi"
+            dir="rtl"
+          ></div>
+
+          <aside class="parshe-rashi" id="parshe-commentary" hidden aria-live="polite">
+            <header class="parshe-rashi__header">
+              <p class="parshe-rashi__eyebrow" id="parshe-commentary-eyebrow"></p>
+              <h2 class="parshe-rashi__title" id="parshe-commentary-title"></h2>
+              <p class="parshe-rashi__passuk" id="parshe-commentary-passuk" hidden></p>
+            </header>
+            <div class="parshe-rashi__status" id="parshe-commentary-status" role="status"></div>
+            <div class="parshe-rashi__body" id="parshe-commentary-body"></div>
+            <p class="parshe-rashi__source" id="parshe-commentary-source" hidden></p>
+          </aside>
+        </div>
       </div>
 
       <div class="parshe-status" id="parshe-status" role="status" aria-live="polite"></div>

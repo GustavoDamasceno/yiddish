@@ -1,16 +1,20 @@
 /* ============================================================
-   Yidish Velt Brasil · Di parashas hashavua (Sefaria / Yehoyesh)
-   Calendars API + Texts API (vhe = Yehoyesh Yiddish)
+   Yidish Velt Brasil · Di parashas hashavua (Sefaria)
+   Yehoyesh (Yiddish) + Rashi commentary via API
    ============================================================ */
 
 const SEFARIA_CALENDARS_URL =
   "https://www.sefaria.org/api/calendars?timezone=America/Sao_Paulo";
 const SEFARIA_YEHOYESH = "Yehoyesh's Yiddish Tanakh Translation [yi]";
+const SEFARIA_RASHI_PT = "Portuguese Version [pt]";
+const SEFARIA_RASHI_EN = "Rashi Chumash, Metsudah Publications, 2009";
 
 let parsheVerseElements = [];
 let parsheActiveIndex = -1;
 let parsheRevealObserver = null;
 let parsheScrollTicking = false;
+let parsheRashiByRef = new Map();
+let parsheRashiMeta = null;
 
 function stripSefariaMarkup(text) {
   return String(text || "")
@@ -28,7 +32,8 @@ function refToApiPath(ref) {
 }
 
 function parseSpanningRef(ref) {
-  const match = String(ref).match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);
+  const cleaned = String(ref || "").replace(/^(Steinsaltz|Rashi) on\s+/i, "");
+  const match = cleaned.match(/^(.+?)\s+(\d+)(?::(\d+)(?:-(\d+))?)?$/);
   if (!match) return null;
 
   const chapter = Number(match[2]);
@@ -36,8 +41,8 @@ function parseSpanningRef(ref) {
   return { book: match[1], chapter, startVerse };
 }
 
-function flattenYiddishVerses(payload) {
-  const segments = Array.isArray(payload.he) ? payload.he : [];
+function flattenSegmentedText(payload, fieldName) {
+  const segments = Array.isArray(payload[fieldName]) ? payload[fieldName] : [];
   const spanningRefs = Array.isArray(payload.spanningRefs) ? payload.spanningRefs : null;
   const verses = [];
 
@@ -94,6 +99,63 @@ function flattenYiddishVerses(payload) {
   return verses;
 }
 
+function flattenYiddishVerses(payload) {
+  return flattenSegmentedText(payload, "he");
+}
+
+function flattenRashiComments(payload, fieldName = "text") {
+  const segments = Array.isArray(payload[fieldName]) ? payload[fieldName] : [];
+  const comments = [];
+
+  const pushVerseComments = (chapter, verse, items) => {
+    const list = Array.isArray(items) ? items : items ? [items] : [];
+    const texts = list.map(stripSefariaMarkup).filter(Boolean);
+    if (!texts.length) return;
+    comments.push({
+      chapter,
+      verse,
+      text: texts.join("\n\n"),
+    });
+  };
+
+  const startChapter = Number(payload.sections?.[0] || 1);
+  const startVerse = Number(payload.sections?.[1] || 1);
+
+  // Multi-chapter range: [chapter][verse][comments]
+  if (Array.isArray(segments[0]) && Array.isArray(segments[0][0])) {
+    segments.forEach((chapterVerses, chapterOffset) => {
+      if (!Array.isArray(chapterVerses)) return;
+      const chapter = startChapter + chapterOffset;
+      const verseOffset = chapterOffset === 0 ? startVerse : 1;
+      chapterVerses.forEach((verseComments, verseIndex) => {
+        pushVerseComments(chapter, verseOffset + verseIndex, verseComments);
+      });
+    });
+    return comments;
+  }
+
+  // Single verse: [comments]
+  if (segments.length && typeof segments[0] === "string") {
+    pushVerseComments(startChapter, startVerse, segments);
+    return comments;
+  }
+
+  // Single chapter from a verse: [verse][comments]
+  if (Array.isArray(segments[0])) {
+    segments.forEach((verseComments, verseIndex) => {
+      pushVerseComments(startChapter, startVerse + verseIndex, verseComments);
+    });
+    return comments;
+  }
+
+  return comments;
+}
+
+function bookFromParashaRef(ref) {
+  const match = String(ref || "").match(/^(.+?)\s+\d+/);
+  return match ? match[1] : "";
+}
+
 async function fetchParashatHashavua() {
   const calendarResponse = await fetch(SEFARIA_CALENDARS_URL);
   if (!calendarResponse.ok) {
@@ -139,6 +201,78 @@ async function fetchParashatHashavua() {
   };
 }
 
+async function fetchRashiVersion(commentaryRef, versionTitle, languageName) {
+  const v3Url =
+    `https://www.sefaria.org/api/v3/texts/${encodeURIComponent(commentaryRef)}` +
+    `?version=${encodeURIComponent(`${languageName}|${versionTitle}`)}` +
+    `&return_format=text_only`;
+
+  let payload = null;
+  let version = null;
+
+  const v3Response = await fetch(v3Url);
+  if (v3Response.ok) {
+    payload = await v3Response.json();
+    version = payload.versions?.[0];
+  }
+
+  if (!version?.text) {
+    const legacyUrl =
+      `https://www.sefaria.org/api/texts/${encodeURIComponent(commentaryRef)}` +
+      `?ven=${encodeURIComponent(versionTitle)}` +
+      `&commentary=0&context=0`;
+    const legacyResponse = await fetch(legacyUrl);
+    if (!legacyResponse.ok) {
+      throw new Error(`rashi ${legacyResponse.status}`);
+    }
+    payload = await legacyResponse.json();
+    version = {
+      text: payload.text,
+      versionTitle: payload.versionTitle || versionTitle,
+      license: payload.license || "",
+      versionSource: payload.versionSource || "",
+    };
+  }
+
+  const comments = flattenRashiComments(
+    {
+      spanningRefs: payload.spanningRefs,
+      sections: payload.sections,
+      toSections: payload.toSections,
+      text: version.text,
+    },
+    "text"
+  );
+
+  return {
+    comments,
+    versionTitle: version.versionTitle || versionTitle,
+    license: version.license || "",
+    versionSource: version.versionSource || "",
+    language: languageName,
+  };
+}
+
+async function fetchRashiCommentary(parasha) {
+  const book = bookFromParashaRef(parasha.ref);
+  if (!book) throw new Error("livro da parashá não identificado");
+
+  const range = String(parasha.ref).replace(/^(.+?)\s+/, "");
+  const commentaryRef = `Rashi on ${book} ${range}`;
+
+  try {
+    const pt = await fetchRashiVersion(commentaryRef, SEFARIA_RASHI_PT, "portuguese");
+    if (pt.comments.length) {
+      return { ...pt, commentaryRef, langCode: "pt" };
+    }
+  } catch (error) {
+    console.warn("Rashi PT indisponível:", error);
+  }
+
+  const en = await fetchRashiVersion(commentaryRef, SEFARIA_RASHI_EN, "english");
+  return { ...en, commentaryRef, langCode: "en" };
+}
+
 function groupVersesByChapter(verses) {
   const chapters = [];
   let current = null;
@@ -176,17 +310,6 @@ function updateParsheProgress() {
   const ratio = Math.min(1, Math.max(0, visible / total));
   fill.style.width = `${Math.round(ratio * 100)}%`;
   count.textContent = `${Math.min(visible, total)} / ${total}`;
-
-  const chapters = [...reader.querySelectorAll(".parshe-chapter")];
-  let activeChapter = null;
-  chapters.forEach((chapter) => {
-    const rect = chapter.getBoundingClientRect();
-    if (rect.top <= 140) activeChapter = chapter.dataset.chapter;
-  });
-
-  document.querySelectorAll(".parshe-nav__chip").forEach((chip) => {
-    chip.classList.toggle("is-active", chip.dataset.chapter === activeChapter);
-  });
 }
 
 function setActiveVerse(index, { scroll = false } = {}) {
@@ -201,6 +324,7 @@ function setActiveVerse(index, { scroll = false } = {}) {
   });
 
   document.getElementById("parshe-reader")?.classList.add("has-focus");
+  document.getElementById("parshe-commentary")?.classList.add("is-open");
 
   const active = parsheVerseElements[nextIndex];
   if (scroll && active) {
@@ -210,22 +334,26 @@ function setActiveVerse(index, { scroll = false } = {}) {
     });
   }
 
-  const prevBtn = document.getElementById("parshe-prev");
-  const nextBtn = document.getElementById("parshe-next");
-  if (prevBtn) prevBtn.disabled = nextIndex <= 0;
-  if (nextBtn) nextBtn.disabled = nextIndex >= parsheVerseElements.length - 1;
+  showRashiForRef(active?.dataset.ref || "");
 }
 
 function clearVerseFocus() {
   parsheActiveIndex = -1;
   document.getElementById("parshe-reader")?.classList.remove("has-focus");
+  document.getElementById("parshe-commentary")?.classList.remove("is-open");
   parsheVerseElements.forEach((el) => {
     el.classList.remove("is-active", "is-dimmed");
   });
-  const prevBtn = document.getElementById("parshe-prev");
-  const nextBtn = document.getElementById("parshe-next");
-  if (prevBtn) prevBtn.disabled = true;
-  if (nextBtn) nextBtn.disabled = false;
+  showRashiIdle();
+}
+
+function stepActiveVerse(delta) {
+  if (!parsheVerseElements.length) return;
+  if (parsheActiveIndex < 0) {
+    setActiveVerse(delta > 0 ? 0 : parsheVerseElements.length - 1, { scroll: true });
+    return;
+  }
+  setActiveVerse(parsheActiveIndex + delta, { scroll: true });
 }
 
 function initParsheReveal() {
@@ -256,17 +384,10 @@ function initParsheReveal() {
 
 function initParsheInteractions() {
   const reader = document.getElementById("parshe-reader");
-  const prevBtn = document.getElementById("parshe-prev");
-  const nextBtn = document.getElementById("parshe-next");
   const labels = siteContent.parshePage;
 
   document.getElementById("parshe-progress-label").textContent = labels.progressLabel;
-  document.getElementById("parshe-nav-label").textContent = labels.chaptersLabel;
   document.getElementById("parshe-hint").textContent = labels.verseHint;
-  prevBtn.setAttribute("aria-label", labels.prevVerseLabel);
-  nextBtn.setAttribute("aria-label", labels.nextVerseLabel);
-  prevBtn.innerHTML = "←";
-  nextBtn.innerHTML = "→";
 
   parsheVerseElements = [...reader.querySelectorAll(".parshe-verse")];
   clearVerseFocus();
@@ -280,40 +401,6 @@ function initParsheInteractions() {
         return;
       }
       setActiveVerse(index);
-    });
-  });
-
-  prevBtn.onclick = () => {
-    if (parsheActiveIndex < 0) {
-      setActiveVerse(0, { scroll: true });
-      return;
-    }
-    setActiveVerse(parsheActiveIndex - 1, { scroll: true });
-  };
-
-  nextBtn.onclick = () => {
-    if (parsheActiveIndex < 0) {
-      setActiveVerse(0, { scroll: true });
-      return;
-    }
-    setActiveVerse(parsheActiveIndex + 1, { scroll: true });
-  };
-
-  document.querySelectorAll(".parshe-nav__chip").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      const chapter = reader.querySelector(
-        `.parshe-chapter[data-chapter="${chip.dataset.chapter}"]`
-      );
-      if (!chapter) return;
-      chapter.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      });
-      const firstVerse = chapter.querySelector(".parshe-verse");
-      if (firstVerse) {
-        const index = parsheVerseElements.indexOf(firstVerse);
-        if (index >= 0) setActiveVerse(index);
-      }
     });
   });
 
@@ -334,11 +421,11 @@ function initParsheInteractions() {
     if (event.target.closest("input, textarea, a, button")) return;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
-      prevBtn.click();
+      stepActiveVerse(-1);
     }
     if (event.key === "ArrowRight") {
       event.preventDefault();
-      nextBtn.click();
+      stepActiveVerse(1);
     }
     if (event.key === "Escape") {
       clearVerseFocus();
@@ -355,7 +442,6 @@ function renderParsheText(parasha) {
   const textEl = document.getElementById("parshe-text");
   const sourceEl = document.getElementById("parshe-source");
   const reader = document.getElementById("parshe-reader");
-  const rail = document.getElementById("parshe-nav-rail");
 
   const titleParts = [parasha.nameEn, parasha.nameHe].filter(Boolean);
   nameEl.textContent = titleParts.join(" · ");
@@ -368,19 +454,6 @@ function renderParsheText(parasha) {
   meta.classList.add("is-ready");
 
   const chapters = groupVersesByChapter(parasha.verses);
-
-  rail.innerHTML = chapters
-    .map(
-      (chapter, index) => `
-        <button
-          type="button"
-          class="parshe-nav__chip${index === 0 ? " is-active" : ""}"
-          data-chapter="${chapter.chapter}"
-          role="tab"
-        >${chapter.chapter}</button>
-      `
-    )
-    .join("");
 
   textEl.innerHTML = chapters
     .map((chapter) => {
@@ -412,6 +485,141 @@ function renderParsheText(parasha) {
   sourceEl.hidden = false;
 
   initParsheInteractions();
+}
+
+function setCommentaryStatus(message, { isError = false } = {}) {
+  const statusEl = document.getElementById("parshe-commentary-status");
+  if (!statusEl) return;
+
+  if (!message) {
+    statusEl.hidden = true;
+    statusEl.innerHTML = "";
+    return;
+  }
+
+  statusEl.hidden = false;
+  statusEl.className = `parshe-rashi__status${isError ? " is-error" : ""}`;
+  statusEl.innerHTML = `<p>${escapeHTML(message)}</p>`;
+}
+
+function markVersesWithRashi() {
+  parsheVerseElements.forEach((el) => {
+    const hasRashi = parsheRashiByRef.has(el.dataset.ref);
+    el.classList.toggle("has-rashi", hasRashi);
+    el.setAttribute("data-has-rashi", hasRashi ? "true" : "false");
+  });
+}
+
+function showRashiIdle() {
+  const labels = siteContent.parshePage;
+  const passukEl = document.getElementById("parshe-commentary-passuk");
+  const bodyEl = document.getElementById("parshe-commentary-body");
+
+  if (passukEl) {
+    passukEl.hidden = true;
+    passukEl.textContent = "";
+  }
+
+  if (!parsheRashiMeta) {
+    bodyEl.innerHTML = "";
+    return;
+  }
+
+  setCommentaryStatus("");
+  bodyEl.innerHTML = `<p class="parshe-rashi__idle">${escapeHTML(labels.commentaryIdle)}</p>`;
+}
+
+function showRashiForRef(ref) {
+  const labels = siteContent.parshePage;
+  const passukEl = document.getElementById("parshe-commentary-passuk");
+  const bodyEl = document.getElementById("parshe-commentary-body");
+
+  if (!parsheRashiMeta) return;
+
+  if (passukEl) {
+    passukEl.hidden = false;
+    passukEl.textContent = `${labels.commentaryPassukLabel} ${ref}`;
+  }
+
+  const comment = parsheRashiByRef.get(ref);
+  if (!comment) {
+    setCommentaryStatus(labels.commentaryNoneForVerse);
+    bodyEl.innerHTML = "";
+    return;
+  }
+
+  setCommentaryStatus("");
+  const paragraphs = String(comment.text)
+    .split(/\n\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean)
+    .map((part) => `<p class="parshe-rashi__text">${escapeHTML(part)}</p>`)
+    .join("");
+
+  bodyEl.innerHTML = `
+    <article class="parshe-rashi__comment">
+      ${paragraphs}
+    </article>
+  `;
+}
+
+function setupRashiPanel(parasha, commentary) {
+  const labels = siteContent.parshePage;
+  const section = document.getElementById("parshe-commentary");
+  const eyebrowEl = document.getElementById("parshe-commentary-eyebrow");
+  const titleEl = document.getElementById("parshe-commentary-title");
+  const sourceEl = document.getElementById("parshe-commentary-source");
+  const bodyEl = document.getElementById("parshe-commentary-body");
+
+  parsheRashiByRef = new Map();
+  parsheRashiMeta = null;
+
+  section.hidden = false;
+  section.classList.remove("is-open");
+  eyebrowEl.textContent = labels.commentaryEyebrow;
+  titleEl.textContent = labels.commentaryTitle;
+
+  if (!commentary?.comments?.length) {
+    setCommentaryStatus(labels.commentaryEmpty, { isError: true });
+    bodyEl.innerHTML = "";
+    sourceEl.hidden = true;
+    markVersesWithRashi();
+    return;
+  }
+
+  commentary.comments.forEach((item) => {
+    parsheRashiByRef.set(`${item.chapter}:${item.verse}`, item);
+  });
+
+  const langLabel =
+    commentary.langCode === "pt" ? labels.commentaryLangPt : labels.commentaryLangEn;
+  const sefariaUrl = `https://www.sefaria.org/${commentary.commentaryRef
+    .replace(/ /g, "_")
+    .replace(/:/g, ".")}?lang=bi`;
+  const licenseBit = commentary.license ? ` · ${commentary.license}` : "";
+
+  parsheRashiMeta = {
+    versionTitle: commentary.versionTitle,
+    langLabel,
+    sefariaUrl,
+    book: bookFromParashaRef(parasha.ref),
+    licenseBit,
+  };
+
+  sourceEl.hidden = false;
+  sourceEl.innerHTML = `
+    <span>${escapeHTML(labels.commentarySourceLabel)}: ${escapeHTML(
+      commentary.versionTitle
+    )} · ${escapeHTML(labels.commentaryLangLabel)}: ${escapeHTML(langLabel)}${escapeHTML(
+      licenseBit
+    )}</span>
+    <a href="${sefariaUrl}" target="_blank" rel="noopener noreferrer">${escapeHTML(
+      labels.commentarySefariaLinkLabel
+    )}</a>
+  `;
+
+  markVersesWithRashi();
+  showRashiIdle();
 }
 
 function setParsheStatus(message, { isError = false, showRetry = false } = {}) {
@@ -456,18 +664,42 @@ async function loadParshePage() {
   const reader = document.getElementById("parshe-reader");
   const meta = document.getElementById("parshe-meta");
   const sourceEl = document.getElementById("parshe-source");
+  const commentarySection = document.getElementById("parshe-commentary");
 
   reader.hidden = true;
   document.getElementById("parshe-text").innerHTML = "";
   meta.hidden = true;
   meta.classList.remove("is-ready");
   sourceEl.hidden = true;
+  commentarySection.hidden = true;
+  commentarySection.classList.remove("is-open");
+  document.getElementById("parshe-commentary-body").innerHTML = "";
+  document.getElementById("parshe-commentary-passuk").hidden = true;
+  document.getElementById("parshe-commentary-source").hidden = true;
+  parsheRashiByRef = new Map();
+  parsheRashiMeta = null;
   setParsheStatus(labels.loading);
 
   try {
     const parasha = await fetchParashatHashavua();
     setParsheStatus("");
     renderParsheText(parasha);
+
+    commentarySection.hidden = false;
+    document.getElementById("parshe-commentary-eyebrow").textContent = labels.commentaryEyebrow;
+    document.getElementById("parshe-commentary-title").textContent = labels.commentaryTitle;
+    setCommentaryStatus(labels.commentaryLoading);
+
+    try {
+      const commentary = await fetchRashiCommentary(parasha);
+      setupRashiPanel(parasha, commentary);
+      if (parsheActiveIndex >= 0) {
+        showRashiForRef(parsheVerseElements[parsheActiveIndex]?.dataset.ref || "");
+      }
+    } catch (commentaryError) {
+      console.error(commentaryError);
+      setCommentaryStatus(labels.commentaryError, { isError: true });
+    }
   } catch (error) {
     console.error(error);
     setParsheStatus(labels.error, { isError: true, showRetry: true });
