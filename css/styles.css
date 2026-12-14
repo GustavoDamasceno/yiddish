@@ -306,7 +306,7 @@ html[data-theme="dark"] {
   height: 100%;
   object-fit: cover;
   object-position: center 42%;
-  opacity: 0.52;
+  opacity: 0.62;
   filter: saturate(0.95) contrast(0.98) brightness(1.02);
   transform: scale(1.04);
 }
@@ -317,17 +317,17 @@ html[data-theme="dark"] {
   background:
     linear-gradient(
       105deg,
-      rgba(248, 249, 251, 0.9) 0%,
-      rgba(248, 249, 251, 0.74) 36%,
-      rgba(248, 249, 251, 0.42) 68%,
-      rgba(248, 249, 251, 0.28) 100%
+      rgba(248, 249, 251, 0.72) 0%,
+      rgba(248, 249, 251, 0.58) 36%,
+      rgba(248, 249, 251, 0.32) 68%,
+      rgba(248, 249, 251, 0.2) 100%
     ),
     linear-gradient(180deg, transparent 70%, var(--color-bg) 100%),
     radial-gradient(ellipse 70% 55% at 88% 28%, rgba(91, 127, 166, 0.14), transparent 62%);
 }
 
 [data-theme="dark"] .hero-atmosphere__image {
-  opacity: 0.52;
+  opacity: 0.62;
   filter: saturate(0.88) contrast(0.98) brightness(0.9);
 }
 
@@ -335,10 +335,10 @@ html[data-theme="dark"] {
   background:
     linear-gradient(
       105deg,
-      rgba(18, 22, 31, 0.9) 0%,
-      rgba(18, 22, 31, 0.74) 36%,
-      rgba(18, 22, 31, 0.42) 68%,
-      rgba(18, 22, 31, 0.28) 100%
+      rgba(18, 22, 31, 0.72) 0%,
+      rgba(18, 22, 31, 0.58) 36%,
+      rgba(18, 22, 31, 0.32) 68%,
+      rgba(18, 22, 31, 0.2) 100%
     ),
     linear-gradient(180deg, transparent 70%, var(--color-bg) 100%),
     radial-gradient(ellipse 70% 55% at 88% 28%, rgba(91, 127, 166, 0.14), transparent 62%);
