@@ -1964,6 +1964,12 @@ html[data-theme="dark"] {
   padding: 2rem 2.5rem 2.5rem;
   display: grid;
   gap: 1.75rem;
+  min-width: 0;
+}
+
+.profile-body > * {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .profile-video__wrap {
@@ -2006,6 +2012,8 @@ html[data-theme="dark"] {
 
 .article-content {
   max-width: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .article-byline {
@@ -2078,6 +2086,7 @@ html[data-theme="dark"] {
   color: var(--color-accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
   word-break: break-word;
 }
 
@@ -2092,6 +2101,8 @@ html[data-theme="dark"] {
   line-height: 1.65;
   margin-bottom: 0.65rem;
   padding-left: 1rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
   border-left: 2px solid var(--color-bg-soft);
 }
 
