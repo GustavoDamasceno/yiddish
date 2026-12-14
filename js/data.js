@@ -102,6 +102,24 @@ const siteContent = {
     comingSoon: "Em breve",
   },
 
+  // Página da parashat hashavua em Yiddish (Sefaria / Yehoyesh)
+  parshePage: {
+    title: "parshe hashavue",
+    subtitle: "A parashat hashavua em Yiddish, pela tradução de Yehoyesh na Sefaria.",
+    backLabel: "← Voltar à cultura",
+    loading: "Carregando a parashá da semana…",
+    error: "Não foi possível carregar a parashá agora. Tente de novo em instantes.",
+    retryLabel: "Tentar de novo",
+    sourceLabel: "Texto: Yehoyesh's Yiddish Tanakh Translation · Sefaria (CC0)",
+    sefariaLinkLabel: "Ver na Sefaria",
+    refLabel: "Referência",
+    chaptersLabel: "Capítulos",
+    progressLabel: "Leitura",
+    verseHint: "Toque num passuk para destacá-lo · setas ← → para navegar",
+    prevVerseLabel: "Passuk anterior",
+    nextVerseLabel: "Próximo passuk",
+  },
+
   filmsPage: {
     title: "Filmes",
     subtitle: "Cinema em Yiddish ou sobre o mundo ashkenazim que estou reunindo neste caderno.",
@@ -933,10 +951,12 @@ const cultureTopics = [
     description: "Cinema em Yiddish ou sobre o mundo ashkenazim: títulos, notas e recomendações.",
     href: "pages/filmes.html",
   },
+  // parshe hashavue = parashat hashavua em Yiddish (romanização YIVO)
   {
-    id: "historias",
-    title: "Histórias",
-    description: "Contos, narrativas e trechos que ajudam a sentir o idioma em contexto.",
+    id: "parshe-hashavue",
+    title: "parshe hashavue",
+    description: "A parashat hashavua em Yiddish: para ler e estudar.",
+    href: "pages/parshe-hashavue.html",
   },
   {
     id: "teatro",
