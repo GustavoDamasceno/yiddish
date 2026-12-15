@@ -430,16 +430,16 @@ function formatBiographyAsArticle(text) {
       const level = markdownHeading[1].length;
       const title = markdownHeading[2];
       if (level >= 3) {
-        html += `<h3 class="article-subheading">${escapeHTML(title)}</h3>`;
+        html += `<h3 class="article-subheading">${formatInlineFootnotes(title)}</h3>`;
       } else {
-        html += `<h2 class="article-heading">${escapeHTML(title)}</h2>`;
+        html += `<h2 class="article-heading">${formatInlineFootnotes(title)}</h2>`;
       }
       return;
     }
 
     if (trimmed.startsWith("Obras de")) {
       closeWorksList();
-      html += `<h3 class="article-subheading">${escapeHTML(trimmed)}</h3>`;
+      html += `<h3 class="article-subheading">${formatInlineFootnotes(trimmed)}</h3>`;
       return;
     }
 
@@ -448,14 +448,14 @@ function formatBiographyAsArticle(text) {
         html += '<ul class="article-list">';
         worksListOpen = true;
       }
-      html += `<li>${escapeHTML(trimmed)}</li>`;
+      html += `<li>${formatInlineFootnotes(trimmed)}</li>`;
       return;
     }
 
     closeWorksList();
 
     if (isSectionHeading(trimmed)) {
-      html += `<h2 class="article-heading">${escapeHTML(trimmed)}</h2>`;
+      html += `<h2 class="article-heading">${formatInlineFootnotes(trimmed)}</h2>`;
       return;
     }
 

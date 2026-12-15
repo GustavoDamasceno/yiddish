@@ -294,6 +294,20 @@ html[data-theme="dark"] {
   background: var(--color-bg);
 }
 
+@media (min-width: 769px) {
+  .hero {
+    min-height: calc(100svh - var(--header-height));
+    min-height: calc(100dvh - var(--header-height));
+    display: grid;
+    align-items: center;
+    padding-bottom: 5.5rem;
+  }
+
+  .section-poets {
+    padding-top: 5.5rem;
+  }
+}
+
 .hero-atmosphere {
   position: absolute;
   inset: 0;

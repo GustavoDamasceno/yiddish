@@ -750,6 +750,203 @@ A pergunta que abre este documento permite aproximar vários aspectos sem afirma
 Isso não significa que Margolin “transcenda” simplesmente sua judaicidade ou seu gênero. Uma leitura mais interessante é que ela escreve a partir dessas condições, mas recusa que sejam moldes fechados.`,
   },
   {
+    id: "ida-maze",
+    name: "Ida Maze",
+    years: "1893–1962",
+    image: "img/ida.png",
+    featured: true,
+    initials: "IdM",
+    description:
+      "Poetisa e anfitriã literária de Montreal, conhecida como a “mãe dos escritores yiddish”.",
+    biography: `Por Gustavo Damasceno
+## Introdução pessoal
+
+O que mais me chama atenção em Ida Maze é o espaço de encontro e acolhimento que ela criou em torno de si. Seu apartamento em Montreal tornou-se um salão literário, onde escritores e artistas se reuniam para ler textos, discutir literatura, trocar críticas e encontrar incentivo. Ela também ajudava autores recém-chegados a localizar moradia e trabalho e, durante a guerra, participou de iniciativas de apoio a refugiados. Esse papel de anfitriã, mentora e articuladora aparece em registros arquivísticos e estudos sobre a comunidade yiddish montrealense [6, 3, 9].
+
+Essa dimensão de sua trajetória me toca porque mostra uma forma de contribuição à literatura que vai além da obra individual. Ida Maze aparece como alguém que fez da escuta, da generosidade e do encontro parte da própria vida cultural. Ao conhecê-la, fiquei pensando em como certos espaços e pessoas podem ser decisivos para que outras vozes consigam florescer, e em como acolher também pode ser uma maneira profunda de participar da criação literária [6, 9].
+
+---
+
+## 1. Identidade e origem
+
+Ida Maze nasceu como **Hayeh (ou Ayde) Zhukovsky/Zhukovski**, em 1893, em Ugli/Olgi, localidade próxima a Minsk, então parte do Império Russo. As fontes apresentam variantes na transliteração de seu nome e do lugar de nascimento [6, 11, 7].
+
+Era filha de Shimon (também registrado como Simon) Zhukovsky e Musha Govezniansky. Algumas fontes biográficas mencionam uma ligação familiar com o escritor Mendele Mokher Sforim; esse dado aparece como contexto biográfico, mas não deve ser tomado, por si só, como prova de influência literária direta [11, 8].
+
+## 2. Formação: uma trajetória essencialmente autodidata
+
+Maze recebeu educação judaica tradicional e frequentou um **cheder**. Sua escolarização formal, porém, parece ter sido limitada. Relatos biográficos indicam que aprendeu muito por conta própria, inclusive ouvindo as aulas destinadas aos irmãos e desenvolvendo o hábito de leitura.
+
+É importante distinguir duas coisas:
+
+**Não há registro conhecido de formação universitária** de Ida Maze nas biografias consultadas.
+
+**Isso não significa que fosse desprovida de formação:** sua aprendizagem autodidata, sua leitura e sua participação na vida cultural yiddish constituíram uma formação intelectual real, embora não institucional.
+
+Esse aspecto é especialmente significativo quando se considera que ela viria a se tornar uma das figuras de referência da comunidade literária yiddish de Montreal [3, 7, 8].
+
+## 3. Migração e vida em Montreal
+
+As fontes divergem quanto ao ano exato de sua imigração: algumas apontam 1905, outras 1907. O percurso biográfico costuma ser descrito como passagem pelos Estados Unidos e por Toronto, antes de se estabelecer em Montreal por volta de 1908.
+
+Em 1912, casou-se com Alexander (também referido como Ellie-Gherson) Maze/Massey, comerciante viajante. A família teve três filhos [11, 8]: Bernard (1913–1923); Israel (1918–1962); e Irving (nascido em 1924), que mais tarde escreveu e falou sobre a vida e o legado da mãe.
+
+A perda de Bernard, ainda criança, foi uma experiência dolorosa que aparece no contexto de sua vida e de sua escrita. Deve-se evitar, contudo, reduzir toda a obra de Maze ao luto: sua atuação literária e comunitária foi muito mais ampla.
+
+## 4. Ida Maze e a comunidade literária yiddish
+
+Maze ficou conhecida como uma presença acolhedora e organizadora na vida literária yiddish de Montreal. Sua casa tornou-se um espaço de encontro para escritores, poetas e intelectuais, uma espécie de salão literário informal. Os arquivos descrevem correspondência recebida de numerosos autores, evidência material da amplitude dessas redes [6, 9].
+
+Seu papel não se limitava a receber pessoas. Ela estimulava escritores, ajudava a criar condições para que seus trabalhos circulassem e contribuía para a continuidade de uma cultura literária em língua yiddish no Canadá.
+
+A expressão **“mãe dos escritores yiddish de Montreal”**, associada a ela, sintetiza esse papel de anfitriã, mentora e apoiadora. É uma designação afetiva e cultural, não um cargo institucional.
+
+## 5. Escrita e publicações
+
+Ida Maze escreveu poesia, prosa e textos voltados também ao público infantil. Entre os títulos frequentemente associados à sua bibliografia estão: *A Mame* (1931); *Lider far Kinder*, cuja data de publicação varia em registros consultados; e *Dineh/Dina*, obra autobiográfica publicada postumamente.
+
+A cronologia de seus primeiros textos impressos não é uniforme nas fontes: aparecem referências a publicações em 1926 e 1928. Por isso, é prudente não apresentar uma data única como definitiva sem consultar o exemplar ou registro bibliográfico específico.
+
+### Dineh
+
+O texto autobiográfico *Dineh* foi publicado postumamente em Montreal, em 1970, com edição atribuída a M. M. Shafir. Em 2022, saiu uma tradução inglesa intitulada *Dineh: An Autobiographical Novel*, traduzida por Yermiyahu Ahron Taub.
+
+A obra permite abordar experiência feminina, migração, classe, antissemitismo e vida judaica, embora a leitura deva considerar seu caráter autobiográfico-literário, e não tratá-la automaticamente como relato documental transparente.
+
+## 5A. Percurso biográfico ampliado: da jovem autodidata à mediadora cultural
+
+Os relatos sobre sua infância apontam uma barreira de gênero concreta: Ayde queria frequentar a escola religiosa com os irmãos, mas não foi autorizada por ser menina. Segundo a biografia do Congress for Jewish Culture, ela escutava as aulas do lado de fora para aprender. A imagem é significativa, mas deve ser tratada como relato biográfico atribuído à fonte, não como anedota comprovada por documentação escolar [7]. Miriam Udel também descreve sua escolarização como breve e destaca que a escuta das lições dos irmãos se tornou parte de uma educação autodidata ao longo da vida [8].
+
+As fontes não concordam inteiramente sobre a data da emigração. A Jewish Public Library Archives registra 1907 para a chegada da família aos Estados Unidos e 1908 para Montreal; outras biografias indicam 1905 ou 1906. O que parece consistente é a migração ainda durante a adolescência, a passagem por Nova York e a fixação em Montreal [6, 3, 8].
+
+A vida familiar e a produção literária se entrelaçam, mas não se deve simplificar a autora como “poeta do luto”. A morte de Bernard, seu filho mais velho, em 1923, é associada à composição de poemas elegíacos que circularam antes ou em torno de *A Mame*. O livro saiu em 1931 segundo os registros bibliográficos mais sólidos; alguns textos biográficos confundem a data de escrita, estreia em periódico e publicação em volume [11, 7, 8].
+
+Em paralelo, Maze desenvolveu uma presença pública extensa: publicou em periódicos de diferentes países, coeditou *Heftn* entre 1935 e 1937, ajudou a preparar obras de outros autores e participou de iniciativas de tradução. O Congress for Jewish Culture lista, por exemplo, a publicação de uma antologia de poetisas japonesas em yiddish em 1952. Esse dado revela uma curiosidade cultural que ultrapassava a comunidade local e a própria autoria [7].
+
+Sua atuação durante a Segunda Guerra Mundial também merece ser registrada com precisão. Fontes biográficas relatam apoio a organizações de auxílio e participação em esforços para obter vistos e encaminhar escritores refugiados ao Canadá. É mais rigoroso dizer que ela colaborou nessas redes do que atribuir a ela, isoladamente, todos os processos de resgate ou imigração [3, 7, 9].
+
+## 5B. Leitura crítica da obra: poemas, poesia infantil e Dineh
+
+### Lider vegn mayn kind / poemas de luto
+
+O Congress for Jewish Culture identifica “Lider vegn mayn kind” (“Poemas sobre meu filho”) como sua estreia impressa em 1928 e descreve os textos como elegias relacionadas à morte de uma criança. Essa referência permite uma leitura do poema como lamento materno, mas também como entrada pública de uma experiência íntima na esfera literária yiddish. O título desloca o foco da perda privada para a palavra compartilhável: a dor ganha forma poética e passa a circular entre leitores [7].
+
+A memória de Ida Maza, publicada em *Canadian Jewish Studies*, sugere que a tonalidade melancólica continuou aparecendo em poemas posteriores, inclusive nos textos infantis, às vezes em contraste com ritmos lúdicos. Trata-se de testemunho memorialístico e interpretação crítica, não de uma regra aplicável a cada poema. Para análise linha a linha, será necessário trabalhar com o texto yiddish e uma tradução identificada, comparando ritmo, refrão, imagens e escolhas lexicais [10].
+
+### A Mame (1931)
+
+O título significa “Uma mãe” e o volume é frequentemente relacionado ao luto pelo filho Bernard. O eixo materno pode ser investigado em duas direções: como experiência pessoal transformada em voz lírica e como figura cultural reconhecível na literatura yiddish. Evitemos, porém, concluir que cada poema do livro é autobiográfico ou que a maternidade esgota a identidade literária de Maze. Os catálogos confirmam o volume e sua data; a associação temática aparece nas fontes biográficas e críticas [11, 7, 8, 10].
+
+### Poesia para crianças: Lider far Kinder e Vaksn Mayne Kinderlekh
+
+A poesia infantil constitui parcela central, não periférica, da produção de Maze. A Jewish Public Library Archives informa que a maior parte de seus poemas foi escrita para crianças; o Congress for Jewish Culture a destaca como poeta infantil e descreve sua capacidade de assumir, em alguns textos, a perspectiva brincalhona da criança e, em outros, a voz afetuosa da mãe [6, 7].
+
+Uma leitura próxima pode observar como a voz poética muda de posição: às vezes parece falar com a criança, às vezes brincar junto dela, às vezes representar o mundo a partir de sua imaginação. A crítica enciclopédica destaca ritmo fluido, rimas envolventes e momentos de urgência rítmica. Isso oferece hipóteses de leitura, não substitui a análise dos poemas concretos [12].
+
+*Lider far Kinder* aparece como 1936 em registros arquivísticos e no Congress for Jewish Culture, mas há repertórios que dão 1938. *Vaksn Mayne Kinderlekh: Muter un Kinder-Lider* foi publicado em 1954; uma fonte registra prêmio de literatura infantil em 1955 [6, 11, 7, 4].
+
+### Dineh: romance autobiográfico e retrato social
+
+*Dineh* foi publicado originalmente em yiddish e apareceu em tradução inglesa por Yermiyahu Ahron Taub em 2022. YIVO caracteriza a obra como retrato da vida rural e de pequenas cidades da Belarus no início do século XX, entrelaçando a protagonista a outras mulheres e meninas. A descrição crítica destaca estratificação de classe, romances frustrados, violência doméstica e estatal, riscos do parto, relações entre judeus e não judeus, antissemitismo czarista e movimentos revolucionários [2, 4].
+
+Essa composição sugere que o livro não é apenas uma memória individual: a trajetória de Dineh funciona como ponto de entrada para um universo social. Uma pergunta produtiva para a leitura é como a narrativa distribui atenção entre a protagonista e as histórias de outras mulheres. O foco coletivo pode ser comparado, com cuidado, ao papel que Maze desempenhou na vida literária: em ambos os casos, há interesse por vidas que poderiam permanecer à margem, embora não se deva confundir a estratégia narrativa do romance com a atuação histórica da autora [2].
+
+**Limite documental:** nas fontes consultadas não foi possível localizar um corpus confiável e integral de contos individuais de Maze em tradução aberta. Por isso, este dossiê não inventa títulos nem apresenta análises de contos sem acesso ao texto. Se obtivermos os poemas ou uma edição de *Dineh*, podemos acrescentar uma leitura formal trecho a trecho, com citações breves, transliteração e tradução identificadas.
+
+## 6. Trabalho editorial
+
+Maze também participou da atividade editorial. Entre 1935 e 1937, coeditou o periódico **Heftn: Shrift far Literatur, Kunst un Kultur**, junto de E. Korman e N. Y. Gotlib.
+
+A revista conectava a vida literária e cultural de Montreal com outros centros, incluindo Detroit [7, 9]. Essa atuação mostra que seu trabalho não se restringia ao espaço doméstico: ela também participava de iniciativas concretas de publicação e circulação de literatura.
+
+## 7. Apoio a escritores e refugiados
+
+Uma parte central de seu legado foi o apoio a outros autores. Maze incentivou escritores, colaborou com iniciativas de publicação e ajudou a promover a obra de poetas yiddish.
+
+Durante a Segunda Guerra Mundial e no período posterior, participou de esforços para apoiar escritores e refugiados judeus, incluindo iniciativas de acolhimento e facilitação de chegada e estabelecimento no Canadá [3, 7, 9]. As fontes sustentam seu envolvimento, mas não permitem atribuir a ela, individualmente, a obtenção de todos os vistos ou a resolução de cada caso.
+
+Também é mencionada sua participação em projetos editoriais e culturais que ultrapassavam a literatura yiddish local, incluindo uma antologia de poetas japonesas em tradução yiddish publicada em 1952.
+
+## 8. Atuação cultural e infantil
+
+Maze esteve ligada à Jewish Public Library de Montreal, onde participou de eventos literários e de atividades de contação de histórias para crianças aos sábados [6, 3].
+
+Esse aspecto amplia a compreensão de sua atuação: ela contribuiu para a transmissão cultural e para a formação de leitores, além de apoiar escritores já inseridos no meio literário.
+
+## 9. Ida Maze e as mulheres na literatura yiddish
+
+A trajetória de Maze permite discutir uma forma de autoridade cultural que nem sempre é reconhecida nos cânones literários: a de quem organiza, acolhe, edita, divulga e sustenta a produção de outras pessoas.
+
+Enquanto Anna Margolin e Kadya Molodowsky são frequentemente estudadas sobretudo a partir de suas obras poéticas e de suas trajetórias de escritoras, Ida Maze aparece também, e de modo muito marcante, como articuladora de uma comunidade literária.
+
+Isso não diminui sua autoria. Ao contrário, ajuda a perceber que a história da literatura não é feita apenas por quem publica livros, mas também por quem cria as condições para que uma vida literária exista.
+
+## 10. Últimos anos e legado
+
+Ida Maze morreu em Montreal em junho de 1962. Há divergência entre registros quanto ao dia: fontes arquivísticas e patrimoniais indicam 12 de junho, enquanto outra referência registra 13 de junho. O mais seguro, quando o dia exato não for essencial, é mencionar apenas junho de 1962.
+
+Seu legado permanece associado à poesia e à prosa yiddish, à vida cultural de Montreal, ao apoio a escritores e à construção de redes de solidariedade judaica.
+
+## 11. Linha do tempo resumida
+
+### Cronologia comentada
+
+:::chronology
+1893 | Nasce Hayeh/Ayde Zhukovsky, na região de Minsk.
+1905–1907 | Período de imigração indicado de forma divergente pelas fontes.
+c. 1908 | Estabelece-se em Montreal após passagem por outros lugares.
+1912 | Casa-se com Alexander/Ellie-Gherson Maze/Massey.
+1931 | Publicação de A Mame.
+1935–1937 | Coedita Heftn.
+1952 | Participa de iniciativa editorial de tradução de poetas japonesas para o yiddish, segundo fontes bibliográficas.
+1962 | Morre em Montreal.
+1970 | Publicação póstuma de Dineh/Dina.
+2022 | Publicação da tradução inglesa Dineh: An Autobiographical Novel.
+:::
+
+## 12. Conclusão pessoal
+
+O que mais me marcou ao conhecer Ida Maze foi perceber que uma trajetória literária pode deixar sua marca não apenas nos livros que alguém escreve, mas também nas pessoas que ajuda a encontrar voz, espaço e comunidade. Sua história me fez pensar em quantas figuras importantes acabam ficando à margem quando contamos a história da literatura apenas a partir de obras consagradas e reconhecimento institucional.
+
+Maze não deixa de ser escritora por ter sido também anfitriã, editora, mediadora e alguém que acolhia outros autores. Pelo contrário, essas dimensões tornam sua presença ainda mais significativa. Ela parece ter compreendido que a literatura não acontece isoladamente: precisa de leitores, encontros, incentivo e, muitas vezes, de alguém disposto a abrir a porta.
+
+Ao terminar esta pesquisa, fico com a impressão de que conhecer Ida Maze é também aprender a olhar de outra maneira para a construção de uma vida cultural. Nem toda contribuição se transforma em fama, bibliografia extensa ou lugar central nos cânones. Algumas permanecem nas obras que ajudaram a existir e nas comunidades que fortaleceram. É justamente essa forma de legado, discreta mas profundamente humana, que tornou sua história tão especial para mim.
+
+---
+
+## Referências e caminhos de pesquisa
+
+As referências abaixo estão organizadas dando prioridade aos materiais do **Yiddish Book Center** e do **YIVO**, especialmente para biografia, história oral e leitura de *Dineh*. Fontes arquivísticas e estudos complementares entram para corroborar dados, oferecer documentação primária ou registrar divergências.
+
+[1] **Yiddish Book Center**. “Dineh: An Autobiographical Novel: Reading Resources”. Biografia extensa de Maze, percurso migratório, autodidatismo, salão, apoio a refugiados e contextualização crítica de *Dineh*. https://www.yiddishbookcenter.org/dineh-autobiographical-novel-reading-resources
+
+[2] **Yiddish Book Center / White Goat Press**. *Dineh: An Autobiographical Novel*, tradução de Yermiyahu Ahron Taub (2022). Nota editorial e biografia; descrição da protagonista, da comunidade e dos temas sociais do romance. https://www.yiddishbookcenter.org/about/white-goat-press-0/ida-maze
+
+[3] **Yiddish Book Center, Wexler Oral History Project**. “Ida Maze: The ‘Den Mother’ of Yiddish Montreal”. Filme baseado em entrevista com Irving Massey e áudio de arquivo; memória oral sobre vida, poesia e papel comunitário. https://www.yiddishbookcenter.org/language-literature-culture/wexler-oral-history-project-films-features-news/wexler-oral-history-project-presents/ida-maze-den-mother-yiddish
+
+[4] **YIVO Institute for Jewish Research**. “Dineh: An Autobiographical Novel” (conversa sobre a tradução inglesa, 10 nov. 2022). Síntese temática sobre mulheres, classe, violência, antissemitismo e vida judaica na Belarus. https://yivo.org/Dineh
+
+[5] **YIVO Online Exhibitions**, Ruth Rubin Legacy Archive of Yiddish Folksongs. “Maze, Ida”. Registro de autoridade com variantes de nome e breve descrição de seu papel na literatura yiddish canadense. https://exhibitions.yivo.org/items/show/6527
+
+[6] **Jewish Public Library Archives (Montreal)**. “Maze, Ida, 1893-1962” e “Ida Maze Fonds, CA JPL-A 1090”. Biografia, catálogo do fundo, correspondência e documentação arquivística. https://jplarchives.org/index.php/maze-ida-1893-1962 ; https://jplarchives.org/ida-maze-fonds
+
+[7] **Congress for Jewish Culture**. “Maze, Ida”. Biografia e bibliografia; útil para informações de estreia impressa, títulos, coedição e atuação cultural. https://www.congressforjewishculture.org/people/3143/Maze-Ayde
+
+[8] **Miriam Udel**, ed. *Honey on the Page: A Treasury of Yiddish Children's Literature*. NYU Press, 2020, seção “Where Stories Come From”, pp. 151-153. DOI: https://doi.org/10.18574/nyu/9781479859139.003.0018
+
+[9] **Rebecca Margolis**. “L’engagement littéraire et communautaire d’Ida Maze, la ‘mère des écrivains yiddish montréalais’”. *Globe: Revue internationale d’études québécoises*, 12(1), 2009. https://www.erudit.org/fr/revues/globe/2009-v12-n1-globe1497373/1000774ar.pdf
+
+[10] **Bella Briansky Kalter**. “Ida Maza (A Memoir)”. *Canadian Jewish Studies*. Testemunho memorialístico, a ser distinguido de documentação contemporânea independente. https://cjs.journals.yorku.ca/index.php/cjs/article/download/19834/18538/20203
+
+[11] **Répertoire du patrimoine culturel du Québec**. “Maze, Ida”. Registro biográfico e patrimonial complementar. https://www.patrimoine-culturel.gouv.qc.ca/detail.do?id=33151&methode=consulter&type=pge
+
+[12] **Encyclopaedia Judaica**, verbete “Maze, Ida”, reproduzido em Encyclopedia.com. Síntese biográfica e comentário sobre ritmo, rima e poesia infantil. https://www.encyclopedia.com/religion/encyclopedias-almanacs-transcripts-and-maps/maze-ida
+
+### Nota sobre as fontes
+
+Ao longo da pesquisa, encontrei algumas divergências entre as fontes consultadas. Nesses casos, priorizei as informações disponibilizadas pelo **Yiddish Book Center**, utilizando as demais referências como apoio e comparação.`,
+  },
+  {
     id: "itzik-manger",
     name: "Itzik Manger",
     years: "1901–1969",
