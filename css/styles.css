@@ -3236,6 +3236,12 @@ html[data-theme="dark"] {
   filter: saturate(0.95) contrast(0.98) brightness(1.02);
 }
 
+.page-atmosphere__image--games {
+  object-position: center 50%;
+  opacity: 0.62;
+  filter: saturate(0.95) contrast(0.98) brightness(1.02);
+}
+
 .page-atmosphere__veil {
   position: absolute;
   inset: 0;
@@ -3271,6 +3277,11 @@ html[data-theme="dark"] {
   filter: saturate(0.88) contrast(0.98) brightness(0.9);
 }
 
+[data-theme="dark"] .page-atmosphere__image--games {
+  opacity: 0.62;
+  filter: saturate(0.88) contrast(0.98) brightness(0.9);
+}
+
 [data-theme="dark"] .page-atmosphere__veil {
   background:
     linear-gradient(
@@ -3286,7 +3297,8 @@ html[data-theme="dark"] {
 .films-main,
 .songs-main,
 .poets-main,
-.parshe-main {
+.parshe-main,
+.games-main {
   position: relative;
   isolation: isolate;
   min-height: 70vh;
@@ -3295,7 +3307,8 @@ html[data-theme="dark"] {
 .films-main .page-atmosphere,
 .songs-main .page-atmosphere,
 .poets-main .page-atmosphere,
-.parshe-main .page-atmosphere {
+.parshe-main .page-atmosphere,
+.games-main .page-atmosphere {
   position: absolute;
   top: 0;
   left: 0;
@@ -3308,7 +3321,8 @@ html[data-theme="dark"] {
 .films-main__content,
 .songs-main__content,
 .poets-main__content,
-.parshe-main__content {
+.parshe-main__content,
+.games-main__content {
   position: relative;
   z-index: 1;
 }
@@ -3318,7 +3332,8 @@ html[data-theme="dark"] {
 .songs-main .song-card,
 .songs-main .poets-search__input,
 .poets-main .poet-card,
-.poets-main .poets-search__input {
+.poets-main .poets-search__input,
+.games-main .grammar-card {
   background: color-mix(in srgb, var(--color-card) 94%, transparent);
   backdrop-filter: blur(8px);
 }
